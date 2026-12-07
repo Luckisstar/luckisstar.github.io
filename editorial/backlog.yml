@@ -516,7 +516,8 @@ items:
     sources:
       - https://arxiv.org/abs/2611.05306
     proposed_at: 2026-11-09
-    status: approved
+    status: published
+    post: _posts/papers/2026-12-08-you-dont-need-long-context.md
   - id: hybrid-computer-use
     category: papers
     title: "Hybrid Computer Use: 스크린샷 대신 코드·접근성 트리·GUI를 골라 쓰는 컴퓨터 사용 에이전트 인터페이스"
