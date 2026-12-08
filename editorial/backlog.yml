@@ -527,7 +527,8 @@ items:
       - https://arxiv.org/abs/2610.41432
       - https://github.com/microsoft/Hybrid-Computer-Use
     proposed_at: 2026-11-09
-    status: approved
+    status: published
+    post: _posts/papers/2026-12-08-hybrid-computer-use.md
   - id: kimi-k3-1-pro
     category: tech
     title: "Kimi K3.1 Pro: 2.8T MoE 오픈웨이트, 그러나 매출·사용자 조건이 붙은 수정 MIT 라이선스"
