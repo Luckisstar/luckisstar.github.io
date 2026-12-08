@@ -6,7 +6,7 @@
 ## 콘텐츠 파이프라인
 
 ```
-① 주제 수집(자동, 월) → ② 주제 승인(사람: PR 병합) → ③ 자료 수집 → ④ 작성 → ⑤ 검증(자동, 화·목) → ⑥ 검토·게시(사람: PR 병합)
+① 주제 수집(자동, 월) → ② 주제 승인(자동 병합) → ③ 자료 수집 → ④ 작성 → ⑤ 검증(자동, 화·목) → ⑥ 게시(자동 병합)
 ```
 
 - 주제 대기열은 `editorial/backlog.yml` 하나로 관리합니다. 형식과 상태 규칙은 파일 상단 주석을 따릅니다.
@@ -14,6 +14,7 @@
 - 글 작성 절차: `editorial/prompts/write-post.md`
 - 카테고리별 글 뼈대: `editorial/templates/{papers,tech,opensource}.md`
 - 검증: `python3 scripts/validate_posts.py` (오류가 있으면 종료 코드 1). PR마다 GitHub Actions에서도 실행됩니다.
+- 자동 병합: `post/*`, `topics/*` 브랜치의 PR은 검증이 통과하면 `.github/workflows/auto-merge.yml`이 main에 병합하고 Pages 빌드를 요청합니다. 사람 검토 없이 게시되므로 사실성 규칙을 더 엄격히 지킵니다. 게시를 막으려면 검증 전에 PR을 draft로 바꾸거나 닫습니다. 게시 후 고칠 점은 main에 수정 커밋으로 반영합니다.
 
 ## 카테고리
 
