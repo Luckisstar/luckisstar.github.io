@@ -622,7 +622,8 @@ items:
       - https://github.com/aws/aws-emulator
     proposed_at: 2026-11-16
     priority: high
-    status: approved
+    status: published
+    post: _posts/opensource/2026-12-01-aws-emulator.md
   - id: elephant-goldfish-model
     category: opensource
     title: "Elephant Goldfish Model: 맥락을 아는 '코끼리'가 설계하고 맥락 없는 '금붕어'가 검토하는 에이전트 플러그인"
