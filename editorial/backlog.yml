@@ -602,7 +602,8 @@ items:
       - https://platform.claude.com/docs/en/models/overview
     proposed_at: 2026-11-16
     priority: high
-    status: approved
+    status: published
+    post: _posts/tech/2026-12-03-claude-fable-mythos-5-2.md
   - id: gemini-4-hydrogen
     category: tech
     title: "Gemini 4 Hydrogen: 일상 코딩과 에이전트 작업용 '빠른 실행' 모델과 Argon·Carbon 역할 분담"
