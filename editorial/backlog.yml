@@ -699,3 +699,70 @@ items:
       - https://github.com/erkamyaman/rust-anything/blob/main/docs/real-world.md
     proposed_at: 2026-11-23
     status: approved
+  - id: freehand-agent-harness
+    category: papers
+    title: "Freehand: 에이전트 하네스에도 '쓰라린 교훈'이 왔다, 셸과 메모리와 계량기만 주고 나머지는 모델에게"
+    why: "Microsoft 연구진이 2026-12-01 arXiv(2612.02442)에 공개한 논문으로, Hugging Face Daily Papers 업보트 185개, 코드 저장소 스타 약 3,400개(MIT, 2026-12-07 기준)이며 Hacker News 첫 페이지에도 올랐습니다. 초록 기준으로 11개 설정 모두에서 Codex, Claude Code, Gemini CLI의 1차 하네스보다 평균 5.1점 높고 비용은 49% 낮다고 보고합니다."
+    angle: "프롬프트, 도구 묶음, 타임아웃, 임계값 기반 컴팩션처럼 하네스가 모델 대신 미리 정해 두던 결정을 걷어 내면 왜 강한 모델에서는 이득이고 약한 모델에서는 손해인지(초록: 하위 모델에서는 1차 하네스가 다시 이김)를 정리합니다. 블로그의 Harness², Doc2Harness, 컨텍스트 엔지니어링 글과 연결하고, 비교 하네스 설정과 비용 측정 방식, 자체 보고 수치라는 점을 한계로 짚습니다. 저장소에 한국어 README가 있습니다."
+    sources:
+      - https://arxiv.org/abs/2612.02442
+      - https://microsoft.github.io/FreeHand/
+      - https://github.com/microsoft/FreeHand
+    proposed_at: 2026-12-07
+    status: approved
+  - id: skill-venus
+    category: papers
+    title: "Skill-Venus: 작업 도중 필요한 스킬을 에이전트가 스스로 검색해 불러오는 '스킬 검색 메타 스킬'"
+    why: "2026-11-27 arXiv(2611.38132)에 올라온 inclusionAI의 논문으로, Hugging Face Daily Papers 업보트 94개(2026-12-07 기준)를 받았습니다. 스킬 저장소가 커질수록 처음 요청만으로 스킬을 고르는 방식이 한계에 부딪힌다는 문제를 다루며, 약 10만 개의 실행 가능한 과제로 학습한 0.6B 임베딩 모델, 데이터, 코드(Apache-2.0)를 공개했습니다."
+    angle: "에이전트가 실행 단계마다 검색 질의를 만들고 후보를 살핀 뒤 스킬을 불러오는 온디맨드 방식이 사전 선택 방식과 무엇이 다른지, 스킬의 관련성·채택·효용을 학습 신호로 쓰는 방법을 정리합니다. 블로그의 Agent Skills(AAIF), Cloudflare security-audit-skill 글과 연결해 스킬이 많아질 때 실무에서 고려할 점을 짚고, 벤치마크가 저자들이 직접 만든 것이라는 점은 한계로 다룹니다."
+    sources:
+      - https://arxiv.org/abs/2611.38132
+      - https://github.com/inclusionAI/Skill-Venus
+      - https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b
+    proposed_at: 2026-12-07
+    status: approved
+  - id: pqc-transition-2026-12
+    category: tech
+    title: "NSA의 '즉시 PQC 전환' 권고와 AI가 찾은 암호 약점: 개발자가 지금 점검할 키와 프로토콜"
+    why: "NSA가 2026-12-02 양자내성암호(PQC) 전환을 즉시 앞당기라고 권고했고, Anthropic과 OpenAI는 2026-12-05 공동 성명에서 미공개 모델 시험 중 널리 쓰이는 암호의 수학적 약점을 발견해 정부에 보고했으며 자사 시스템 전환을 2027년 상반기로 앞당긴다고 밝혔습니다. Cloudflare(2027년 완전 PQ 전환), Tailscale(PQ 키 교환), OpenSSH(기본 키 타입 변경)도 잇따라 대응했습니다."
+    angle: "공식 발표에서 확인되는 사실(NIST PQC 표준은 영향 없음, 방법과 시점 비공개)과 전문가 해석(예: Filippo Valsorda의 '256비트 타원곡선이 약해졌을 가능성' 분석)을 분명히 구분합니다. 지금 수집해 나중에 해독하는 공격 관점에서 TLS, SSH, WireGuard, 코드 서명 키 순으로 개발자가 점검할 목록을 정리하되, 설정 명령은 각 프로젝트 공식 문서로 확인한 것만 씁니다. 공격 세부가 비공개라 판단이 바뀔 수 있다는 점을 앞부분에 표시합니다."
+    sources:
+      - https://www.anthropic.com/news/joint-statement-cryptography
+      - https://openai.com/index/joint-statement-post-quantum-cryptography/
+      - https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+      - https://blog.cloudflare.com/project-quantum-leap/
+      - https://tailscale.com/blog/pqc-key-exchange
+      - https://words.filippo.io/nsa-advisory/
+    proposed_at: 2026-12-07
+    priority: high
+    status: approved
+  - id: qwen4-35b-a3b
+    category: tech
+    title: "Qwen4-35B-A3B: 활성 3B, 100만 토큰 컨텍스트의 Apache-2.0 오픈웨이트 MoE와 n-gram 임베딩"
+    why: "Qwen이 2026-12-03 Hugging Face에 공개한 Qwen4 오픈 모델 시리즈의 첫 모델로, Apache-2.0 라이선스이며 공개 나흘 만에 다운로드 약 10만 회, 좋아요 약 5,800개(2026-12-07 기준)를 기록했고 Hacker News 첫 페이지(1,000점 이상)에 올랐습니다."
+    angle: "선형 어텐션과 희소 어텐션의 하이브리드, 별도 20B n-gram 임베딩, MTP를 모델 카드 기준으로 설명하고, 로컬·자체 호스팅 관점에서 필요한 메모리와 지원 추론 엔진(Transformers, vLLM, SGLang 등)을 정리합니다. 블로그의 MoE 해설, LLM 양자화, Kimi K3.1 Pro(라이선스 조건 비교) 글과 연결하고, 벤치마크는 Qwen 자체 발표 수치임을 표시합니다."
+    sources:
+      - https://huggingface.co/Qwen/Qwen4-35B-A3B
+    proposed_at: 2026-12-07
+    status: approved
+  - id: unkernel
+    category: opensource
+    title: "unkernel: 진짜 Linux 커널을 WebAssembly로 빌드해 브라우저에서 1초 안에 셸까지 띄우기"
+    why: "2026-11-12 생성된 저장소로 2026-12-07 기준 스타 약 6,600개(GPL-2.0)이며 최근 30일 생성 저장소 가운데 상위권입니다. 커널을 에뮬레이션하지 않고 wasm으로 컴파일하고 aarch64 사용자 프로그램만 에뮬레이션해 Alpine·Debian 패키지를 그대로 돌린다고 밝힙니다."
+    angle: "커널은 컴파일, 사용자 코드는 에뮬레이션(+JIT)이라는 구조가 v86·qemu 계열 브라우저 가상화와 어떻게 다른지, README가 제시한 부팅 시간과 syscall·fork 측정값을 정리합니다. 설치 없는 교육용 리눅스, 에이전트용 격리 샌드박스, 문서 속 실행 예제 같은 활용처와 JavaScript SDK를 다루고, 측정 조건과 GPL-2.0이 임베딩에 주는 영향을 짚습니다. 비교 대상 내용은 공식 자료로 확인한 범위에서만 씁니다."
+    sources:
+      - https://github.com/pithings/unkernel
+      - https://unkernel.dev/
+    proposed_at: 2026-12-07
+    status: approved
+  - id: weavon
+    category: opensource
+    title: "Weavon: Pandoc을 대체하는 Rust 단일 바이너리 문서 변환기, TeX 없이 PDF까지"
+    why: "2026-12-06 v0.3.0이 나왔고 Hacker News 첫 페이지(약 350점)에 올랐습니다. README 기준 Pandoc 3.14 테스트 단위 66,119개 중 66,073개(99.93%)와 일치하고, 8.68MB 바이너리 하나로 52개 입력·77개 출력 형식을 다루며 MIT 또는 Apache-2.0 이중 라이선스입니다."
+    angle: "pandoc 이름으로 실행하면 기존 스크립트와 Lua 필터가 그대로 동작한다는 호환 모드, TeX 없는 내장 PDF 엔진, 호환성 대시보드로 차이를 공개하는 방식을 정리합니다. 문서 빌드 파이프라인, CI 이미지 크기, RAG 전처리 관점에서 실무 의미를 짚고, '알려진 차이' 목록과 아직 0.x 버전이라는 점을 한계로 다룹니다. 스타가 약 770개(2026-12-07 기준)로 작은 신생 프로젝트임을 앞부분에 표시합니다."
+    sources:
+      - https://github.com/weavon/weavon
+      - https://weavon.org/
+      - https://weavon.org/dashboard.html
+    proposed_at: 2026-12-07
+    status: approved
