@@ -780,3 +780,15 @@ items:
       - https://weavon.org/dashboard.html
     proposed_at: 2026-12-07
     status: approved
+  - id: harnesstax
+    category: papers
+    title: "HarnessTax: 같은 모델이라도 하네스에 따라 비용은 몇 배 달라지고 성공률은 거의 같다"
+    why: "UC Berkeley와 Arena 연구진이 2026-12-03 arXiv(2612.05657)에 공개한 논문으로, Claude Code, Codex CLI, Pi에 8개 모델을 붙여 7,092회 실행해 성공률 차이는 거의 없고 비용은 중앙값 1.33배, 최대 5.1배 차이 난다고 보고하며 데이터와 비용 분해 도구를 공개했습니다."
+    angle: "하네스 세의 출처(도구 정의, 누적 컨텍스트, 서브에이전트)와 기능별 실험(서브에이전트, 도구 수, 출력 상한, 컴팩션)을 정리하고, You don't need long context, 프롬프트 캐싱, 추론 강도의 경제학 글과 연결합니다."
+    sources:
+      - https://arxiv.org/abs/2612.05657
+      - https://harnesstax.github.io/
+      - https://github.com/HarnessTax/harnesstax
+    proposed_at: 2026-12-10
+    status: published
+    post: _posts/papers/2026-12-11-harnesstax.md
