@@ -690,7 +690,8 @@ items:
       - https://www.cve.org/CVERecord?id=CVE-2026-123633
     proposed_at: 2026-11-23
     priority: high
-    status: approved
+    status: published
+    post: _posts/tech/2026-12-15-nginx-http2-rce-2026-11.md
   - id: kiri
     category: opensource
     title: "Kiri: Docker Desktop 대신 쓰는 Rust 기반 경량 컨테이너 런타임"
