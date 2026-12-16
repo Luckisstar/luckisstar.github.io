@@ -750,7 +750,8 @@ items:
       - https://words.filippo.io/nsa-advisory/
     proposed_at: 2026-12-07
     priority: high
-    status: approved
+    status: published
+    post: _posts/tech/2026-12-17-pqc-transition-2026-12.md
   - id: qwen4-35b-a3b
     category: tech
     title: "Qwen4-35B-A3B: 활성 3B, 100만 토큰 컨텍스트의 Apache-2.0 오픈웨이트 MoE와 n-gram 임베딩"
