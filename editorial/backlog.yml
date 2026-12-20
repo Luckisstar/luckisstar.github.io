@@ -854,3 +854,64 @@ items:
       - https://github.com/wrong-nebula/sculta
     proposed_at: 2026-12-14
     status: approved
+  - id: user-attention-misalignment
+    category: papers
+    title: "What Matters Right Now?: AI 답변이 길어질수록 사용자가 정말 보는 곳은 어디인가"
+    why: "2026-12-06 Hugging Face Daily Papers에 올라 2026-12-21 기준 최근 2주 논문 중 가장 많은 추천(108)을 받았습니다. 실제 대화 40,375턴으로 '사용자의 다음 관심 지점'을 예측하는 과제를 만들었고, 평가한 모든 LLM이 답변 중간에 관심이 놓이는 턴에서 top-1 적중률 46% 미만이었다고 보고합니다."
+    angle: "사용자 관심의 절반 가까이가 답변 끝 이전에 있고 그 뒤 새 내용은 1% 미만만 활용된다는 결과, 관심 지점을 앞으로 당기기만 해도 대화 턴이 줄어든다는 통제 실험을 정리합니다. 챗봇과 에이전트의 응답 설계(요약 먼저, 길이 제한) 관점의 실무 시사점과, 모델 크기가 정확도를 보장하지 않는다는 점, SFT가 위치 지름길을 학습한다는 한계를 짚고 컨텍스트 엔지니어링 글과 연결합니다."
+    sources:
+      - https://arxiv.org/abs/2612.11568
+      - https://github.com/Linxi000/attention-misalignment
+    proposed_at: 2026-12-21
+    status: approved
+  - id: autocv-bench
+    category: papers
+    title: "AutoCV-Bench: 프런티어 모델은 비전 시스템을 직접 만들어 배포할 수 있는가"
+    why: "2026-12-17 공개된 벤치마크로 6개 분야 46개 응용 수준 컴퓨터 비전 문제를 사람 전문가 기준과 연산 예산을 붙여 제공합니다. 프런티어 모델이 평균적으로 사람 기준에 도달했지만, 직접 개발(Claude Fable 5.2 1위)과 코딩 에이전트에 조언하는 역할(Gemini 4 Neon 1위)에서 순위가 갈렸고, 위임 방식은 토큰 비용을 59% 줄였다고 보고합니다."
+    angle: "모델을 '예측기'가 아니라 '비전 엔지니어'로 쓰는 관점 전환과 두 평가 설정(Independent CV Agent, CV Expert)을 설명합니다. 적합한 모델 계열을 고르고도 문제 정의, 표현, 공간 분해에서 실패한다는 분석과 숨은 분포 변화, 노이즈 라벨이 여전히 어렵다는 한계를 정리하고, Agent4Sci, Infrathon 같은 에이전트 연구 과제 벤치마크 글과 비교합니다."
+    sources:
+      - https://arxiv.org/abs/2612.29408
+      - https://github.com/mbzuai-oryx/autocv-bench
+    proposed_at: 2026-12-21
+    status: approved
+  - id: mistral-5-nano-flash
+    category: tech
+    title: "Mistral 5 Nano와 Flash: NVIDIA와 함께 만든 95B·422B MoE 오픈웨이트, 그러나 수정 MIT 라이선스"
+    why: "Mistral이 2026-12-17 프리뷰로 공개했습니다. Nano는 95B(활성 7B)로 Hopper GPU 한 장에서 돌릴 수 있고, Flash는 422B(활성 24B)로 Artificial Analysis Intelligence Index 40.4를 주장하며, 가중치는 Hugging Face에 올라왔습니다."
+    angle: "NVIDIA Nemotron 팀과의 공동 사전학습, 두 모델의 크기·가격(Flash 입력 $0.21/M, 출력 $0.60/M 등, 기준일 표기)을 정리하고, 'Mistral Ecosystem Open-Weight 5'가 매출 큰 기업과 호스팅 사업자에 조건을 거는 수정 MIT 라이선스라는 점을 앞부분에 표시합니다. Kimi K3.1 Pro, Meta Muse Spark Open, Mistral Large 4 글과 이어 '오픈웨이트지만 오픈소스는 아닌' 라이선스 흐름과 자체 호스팅 판단 기준을 짚습니다."
+    sources:
+      - https://mistral.ai/news/mistral-5/
+      - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+      - https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+    proposed_at: 2026-12-21
+    priority: high
+    status: approved
+  - id: openai-skydive
+    category: tech
+    title: "OpenAI Skydive: 말하면 바로 클릭하는 '실시간 컴퓨터 사용' 인터페이스"
+    why: "OpenAI가 2026-12-14 ChatGPT macOS 데스크톱 앱(Pro, Business Premium)에 공개했고 2026-12-18 Windows로 확대했습니다. 기존 ChatGPT 컴퓨터 사용 기능보다 10배 넘게 빠르다고 밝혔으며, 공개 직후 오픈소스 대안 freefall이 2026-12-21 기준 GitHub 스타 약 3.6만 개를 받을 만큼 화제가 됐습니다."
+    angle: "음성·텍스트 지시로 화면을 보고 클릭하는 동작 방식, 화면 위 주석 오버레이, 별도로 설계했다는 '더 빠른 안전 스택'과 공식 한계 항목, 지역별 제공 범위(EEA·영국·스위스 Pro 제외)를 정리합니다. 스크린샷 기반 컴퓨터 사용의 속도 문제를 다룬 Hybrid Computer Use 글, GPT-6.1 Terra 글과 연결하고, 사람이 지켜보며 개입하는 '협업형' 설계가 완전 자율 에이전트와 무엇이 다른지 짚습니다."
+    sources:
+      - https://openai.com/index/meet-skydive/
+    proposed_at: 2026-12-21
+    status: approved
+  - id: anthropic-rattle
+    category: opensource
+    title: "Rattle: Anthropic이 공개한 '실행 바이트까지 검증하는' Rust 계열 의존 타입 언어"
+    why: "Anthropic이 2026-12-17 Apache-2.0으로 공개한 저장소로 2026-12-21 기준 GitHub 스타 약 2.5만 개이며 Hacker News 첫 페이지(약 810점)에 올랐습니다. 이틀 뒤 외부 개발자가 '검증된 파서'에서 명세 자체의 버그 3건을 찾은 글도 화제가 됐습니다."
+    angle: "README가 밝힌 '연구 프리뷰, 유지보수하지 않으며 기여를 받지 않음, 보안 감사 없음' 경고를 맨 앞에 표시합니다. requires/ensures 계약, 증명 보조기 AnTT, x86 형식 모델, 검증된 O3 백엔드라는 구성과 'LLM이 코드 대부분을 쓰는 시대의 형식 검증'이라는 동기를 정리하고, 파서 버그 사례로 '증명은 명세만큼만 옳다'는 한계를 짚습니다. Anthropic 형식 검증 글, Anneal(백로그) 글과 비교합니다."
+    sources:
+      - https://github.com/anthropics/rattle
+      - https://modulovalue.com/blog/bugs-in-a-verified-parser/
+    proposed_at: 2026-12-21
+    priority: high
+    status: approved
+  - id: openai-mcpfs
+    category: opensource
+    title: "mcpfs: MCP 서버의 도구·리소스·스킬을 읽기 전용 파일시스템으로 마운트하는 OpenAI 데모"
+    why: "OpenAI가 2026-12-01 Apache-2.0으로 공개한 Rust 저장소로 2026-12-21 기준 GitHub 스타 약 4,100개입니다. MCP 서버를 FUSE나 virtio-fs로 마운트해 도구를 셸 명령으로 실행하고 리소스와 SKILL.md를 일반 Unix 도구로 읽게 합니다."
+    angle: "README가 밝힌 '개발자 데모, 프로덕션 준비 안 됨, 신뢰하는 서버에만 사용' 경고를 앞부분에 표시합니다. tools/resources/skills 디렉터리 매핑, 여러 서버의 이름 충돌 처리, MCP Skills 확장의 SHA-256 검증, VM 게스트에 virtio-fs로 노출하는 샌드박스 구성을 정리하고, '에이전트에게는 파일과 셸이 가장 익숙한 인터페이스'라는 흐름을 MCP 구조 해설, Agent Skills, Freehand 글과 연결합니다."
+    sources:
+      - https://github.com/openai/mcpfs
+    proposed_at: 2026-12-21
+    status: approved
