@@ -834,7 +834,8 @@ items:
       - https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844
     proposed_at: 2026-12-14
     priority: high
-    status: approved
+    status: published
+    post: _posts/tech/2026-12-24-hashicorp-hcsec-2026-64.md
   - id: anneal
     category: opensource
     title: "Anneal: Google이 공개한 Lean 4 기반 Rust 형식 검증기, unsafe 코드까지 '증명 영수증'으로"
