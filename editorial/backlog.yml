@@ -824,7 +824,8 @@ items:
       - https://openai.com/index/introducing-gpt-6-3-astra/
     proposed_at: 2026-12-14
     priority: high
-    status: approved
+    status: published
+    post: _posts/tech/2026-12-24-gpt-6-3-astra.md
   - id: hashicorp-hcsec-2026-64
     category: tech
     title: "HashiCorp CI 침해와 HCP Terraform 서비스 중단(HCSEC-2026-64): 확인된 범위와 Terraform 사용자가 지금 점검할 것"
