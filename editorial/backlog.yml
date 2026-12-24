@@ -887,7 +887,8 @@ items:
       - https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
     proposed_at: 2026-12-21
     priority: high
-    status: approved
+    status: published
+    post: _posts/tech/2026-12-25-mistral-5-nano-flash.md
   - id: openai-skydive
     category: tech
     title: "OpenAI Skydive: 말하면 바로 클릭하는 '실시간 컴퓨터 사용' 인터페이스"
