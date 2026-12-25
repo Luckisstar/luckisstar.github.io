@@ -582,7 +582,8 @@ items:
       - https://arxiv.org/abs/2611.14320
       - https://github.com/yukyeongleee/wikitrace
     proposed_at: 2026-11-16
-    status: approved
+    status: published
+    post: _posts/papers/2026-12-26-wikitrace-evidence-linked-memory.md
   - id: infrathon
     category: papers
     title: "Infrathon: 24시간짜리 AI 인프라 최적화 과제로 에이전트를 재면 순위가 바뀐다"
