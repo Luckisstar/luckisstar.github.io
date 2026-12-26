@@ -566,13 +566,14 @@ items:
   - id: tokeneconomizer
     category: opensource
     title: "TokenEconomizer: 같은 저장소에서 반복되는 코딩 에이전트 비용을 학습으로 줄이는 플러그인"
-    why: "UC Berkeley와 Microsoft가 공개한 Apache-2.0 저장소로, 2026-11-09 기준 GitHub 스타 약 5,200개입니다. README 기준 SWE-Bench 277개 과제에서 다섯 가지 에이전트·모델 조합의 평균 비용을 18.4~30.9% 줄였다고 보고합니다(arXiv 2610.22732)."
+    why: "UC Berkeley와 Microsoft가 공개한 MIT 저장소로, 2026-11-09 기준 GitHub 스타 약 5,200개입니다. README 기준 SWE-Bench 277개 과제에서 다섯 가지 에이전트·모델 조합의 평균 비용을 18.4~30.9% 줄였다고 보고합니다(arXiv 2610.22732)."
     angle: "마이크로 스킬, 도구 가지치기, 실패 루프 개입이라는 세 장치와 '캐시 가격 기준으로 비용을 센다'는 원칙을 정리합니다. 블로그의 프롬프트 캐싱, Claude Haiku 5.5(에이전트 비용) 글과 연결하고, Claude Code·Codex·Copilot CLI 설치는 README 명령만 인용합니다. 연구 저장소라 장기 유지보수 여부와 자체 보고 수치의 한계를 짚습니다."
     sources:
       - https://github.com/microsoft/TokenEconomizer
       - https://arxiv.org/abs/2610.22732
     proposed_at: 2026-11-09
-    status: approved
+    status: published
+    post: _posts/opensource/2026-12-27-tokeneconomizer.md
   - id: wikitrace-evidence-linked-memory
     category: papers
     title: "WikiTrace: 에이전트 메모리의 교훈에 '근거 궤적'을 연결해 잘못된 기억을 스스로 고치게 하기"
