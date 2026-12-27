@@ -921,3 +921,33 @@ items:
       - https://github.com/openai/mcpfs
     proposed_at: 2026-12-21
     status: approved
+  - id: websitebench
+    category: papers
+    title: "WebsiteBench: 브라우저로 둘러보기만 하고 웹사이트를 다시 만들 수 있는가"
+    why: "2026-12-24 Hugging Face Daily Papers 최상위(업보트 234개, 2026-12-28 기준)에 오른 TIGER-AI-Lab의 벤치마크로, 코드가 공개되어 있습니다. 전문가가 만든 70개 풀스택 사이트를 16시간 동안 탐색해 복제하게 했더니 8개 프런티어 모델의 전체 통과율이 7.3~26.1%였고, 최고 모델도 개별 페이지 응답은 71.2% 통과했지만 상호작용 워크플로는 21.8%에 그쳤다고 보고합니다."
+    angle: "4만 6천여 개 숨은 테스트(페이지 응답, 시각 일치, 다단계 상호작용, 재시작 후 상태 유지)로 '보이는 것'과 '동작하는 것'을 나눠 재는 평가 설계, 그리고 탐색 부족, 관찰한 동작 미구현, 시간이 남았는데 조기 종료라는 세 실패 유형을 정리합니다. 블로그의 Doc2Harness 글(그리고 작성 대기 중인 AutoCV-Bench 주제)과 이어 '긴 작업에서 에이전트가 일찍 멈추는 문제'를 짚고, 기존 사이트 복제라는 과제 설정의 저작권·윤리 측면도 한계로 다룹니다."
+    sources:
+      - https://arxiv.org/abs/2612.39766
+      - https://github.com/TIGER-AI-Lab/WebsiteBench
+    proposed_at: 2026-12-28
+    status: approved
+  - id: claude-opus-5-6-sonnet-5-6
+    category: tech
+    title: "Claude Opus 5.6와 Sonnet 5.6: 가격은 그대로, 생각은 항상 켜짐, 민감한 요청은 이전 모델로 우회"
+    why: "Anthropic이 2026-12-21 Opus 5.6(입력 100만 토큰당 4달러, 출력 20달러)와 Sonnet 5.6(2달러, 10달러)을 공개했습니다. 공식 발표 기준 AutomationBench 1.5에서 Opus 5.5의 27.0% 대비 63.0%로 오르는 등 큰 폭의 향상을 보고했고, 사고(thinking)를 끄는 요청은 오류를 반환하는 등 API 사용자에게 바로 영향을 주는 변경이 함께 들어왔습니다."
+    angle: "벤치마크 표를 그대로 옮기기보다 개발자가 바꿔야 할 점(thinking 상시 활성화, Sonnet 5.6이 Claude Code에서 도구를 더 많이 써 기본 노력 수준에서 비용이 약 10% 늘어나는 점, effort Low 활용)을 중심에 둡니다. 생물학·암호학 요청을 분류기로 이전 모델에 돌려보내는 안전 장치 구조와 오탐 가능성, 블로그의 Claude Haiku 5.5, Fable·Mythos 5.2, GPT-6.3 Astra 글과의 비교를 다룹니다. 수치는 모두 공식 발표의 최고 노력 수준 기준임을 밝힙니다."
+    sources:
+      - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+    proposed_at: 2026-12-28
+    priority: high
+    status: approved
+  - id: freefall
+    category: opensource
+    title: "Freefall: 말하면 클릭하는 음성·화면 에이전트, 어떤 모델과도 쓰는 OpenAI Skydive 오픈소스 대안"
+    why: "2026-12-15 생성된 MIT 라이선스 저장소로, 2026-12-28 기준 GitHub 스타 약 4.5만 개를 받아 최근 30일 생성 저장소 중 가장 많은 스타를 얻었습니다. OpenAI, Anthropic, Gemini, OpenRouter, 로컬 모델(Ollama)을 모두 지원한다고 README에 밝히고 있어 작성 대기 중인 OpenAI Skydive 주제와 짝을 이루는 후속 주제입니다."
+    angle: "말하는 도중 행동을 시작하고 빠른 판단은 작은 결정 모델에 맡겨 큰 모델은 계획만 하게 하는 구조를 README 기준으로 설명합니다. 화면 녹화, 손쉬운 사용, 입력 모니터링 권한을 모두 요구하는 도구의 보안·개인정보 위험(화면이 클라우드 모델로 전송되는 경로, 로컬 Whisper 옵션, README가 경고하는 사칭 사이트와 가짜 저장소)을 앞부분에 다루고, Windows·Linux가 프리뷰 단계라는 점과 급격한 스타 증가가 성숙도를 뜻하지 않는다는 점을 한계로 짚습니다."
+    sources:
+      - https://github.com/walidboulanouar/freefall
+      - https://freefall.run
+    proposed_at: 2026-12-28
+    status: approved
