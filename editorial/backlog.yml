@@ -594,7 +594,8 @@ items:
       - https://arxiv.org/abs/2611.11995
       - https://github.com/InfrathonX/Infrathon
     proposed_at: 2026-11-16
-    status: approved
+    status: published
+    post: _posts/papers/2026-12-28-infrathon.md
   - id: claude-fable-mythos-5-2
     category: tech
     title: "Claude Fable 5.2와 Mythos 5.2: 같은 모델을 안전장치 유무로 나눠 배포하는 방식"
