@@ -941,7 +941,8 @@ items:
       - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
     proposed_at: 2026-12-28
     priority: high
-    status: approved
+    status: published
+    post: _posts/tech/2026-12-29-claude-opus-5-6-sonnet-5-6.md
   - id: freefall
     category: opensource
     title: "Freefall: 말하면 클릭하는 음성·화면 에이전트, 어떤 모델과도 쓰는 OpenAI Skydive 오픈소스 대안"
