@@ -7,6 +7,8 @@ permalink: /papers.html
 
 # 논문 소개
 
+무엇부터 읽을지 고민된다면 [LLM 기초 논문 10편 학습 경로]({{ "/llm-papers.html" | relative_url }})를 참고하세요.
+
 {% include post-list.html posts=site.categories.papers limit=1000 %}
 
 [← Home]({{ "/" | relative_url }})

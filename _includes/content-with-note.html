@@ -1,0 +1,15 @@
+{% comment %} front matter의 editor_note가 있으면 "참고 링크" 바로 앞에 "편집자 한마디" 상자를 넣는다. 그 제목이 없으면 본문 끝에 넣는다. {% endcomment %}
+{%- if page.editor_note and page.editor_note != "" -%}
+{%- capture en_box -%}
+<aside class="editor-note"><strong>✍️ 편집자 한마디</strong>{{ page.editor_note | markdownify }}</aside>
+{%- endcapture -%}
+{%- assign en_mark = '<h2 id="참고-링크">' -%}
+{%- if include.content contains en_mark -%}
+{%- assign en_new = en_box | append: en_mark -%}
+{{ include.content | replace_first: en_mark, en_new }}
+{%- else -%}
+{{ include.content }}{{ en_box }}
+{%- endif -%}
+{%- else -%}
+{{ include.content }}
+{%- endif -%}

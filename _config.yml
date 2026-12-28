@@ -17,6 +17,13 @@ defaults:
       image: /assets/images/og-default.png
 twitter:
   card: summary_large_image
+# giscus 댓글(GitHub Discussions). category_id를 채우면 모든 글 아래에 댓글이 켜진다.
+giscus:
+  repo: Luckisstar/luckisstar.github.io
+  repo_id: R_kgDOVQSByw
+  category: Announcements
+  category_id: ""
+
 exclude:
   - CLAUDE.md
   - README.md
