@@ -94,6 +94,7 @@ categories: [opensource]
 
 ## 사이트 구조 참고
 
+- `_includes/toc.html`: 글에 H2가 4개 이상이면 첫 H2 앞에 목차를 자동으로 넣습니다. 본문에 목차를 직접 쓰지 않습니다.
 - `_layouts/default.html`: 사이드바(카테고리 폴더, 검색창), 글 날짜·조회수, 이전/다음 글(`_includes/post-nav.html`), 방문자 카운터(Vercount)
 - `_includes/head-custom.html`: Google Analytics, 네이버 사이트 인증 태그 (삭제 금지: 검색엔진 소유 확인이 풀림)
 - `about.md`(블로그 소개), `how-we-write.md`(제작 과정 공개), `llm-papers.md`(학습 경로). 제작 과정이나 자동 병합 방식을 바꾸면 `how-we-write.md`도 함께 고칩니다.

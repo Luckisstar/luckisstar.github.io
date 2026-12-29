@@ -1,0 +1,18 @@
+{% comment %} 글(카테고리가 있는 페이지)에 H2가 4개 이상이면 첫 H2 앞에 목차를 넣는다. kramdown이 만든 <h2 id="..."> 를 그대로 쓴다. {% endcomment %}
+{%- assign toc_mark = '<h2 id="' -%}
+{%- assign toc_parts = include.content | split: toc_mark -%}
+{%- if page.date and page.categories.size > 0 and toc_parts.size > 4 -%}
+{%- capture toc_box -%}
+<details class="toc" open><summary>목차</summary><ul>
+{%- for part in toc_parts offset: 1 -%}
+{%- assign toc_id = part | split: '"' | first -%}
+{%- assign toc_text = part | split: '</h2>' | first | split: '">' | slice: 1, 99 | join: '">' | strip_html | strip -%}
+<li><a href="#{{ toc_id }}">{{ toc_text }}</a></li>
+{%- endfor -%}
+</ul></details>
+{%- endcapture -%}
+{%- assign toc_new = toc_box | append: toc_mark -%}
+{{ include.content | replace_first: toc_mark, toc_new }}
+{%- else -%}
+{{ include.content }}
+{%- endif -%}
