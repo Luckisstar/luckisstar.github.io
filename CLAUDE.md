@@ -96,7 +96,7 @@ categories: [opensource]
 
 - `_layouts/default.html`: 사이드바(카테고리 폴더, 검색창), 글 날짜·조회수, 이전/다음 글(`_includes/post-nav.html`), 방문자 카운터(Vercount)
 - `_includes/head-custom.html`: Google Analytics, 네이버 사이트 인증 태그 (삭제 금지: 검색엔진 소유 확인이 풀림)
-- `about.md`(블로그 소개), `how-we-write.md`(제작 과정 공개), `llm-papers.md`(학습 경로). 제작 과정이나 자동 병합 방식을 바꾸면 `how-we-write.md`도 함께 고칩니다.
+- `about.md`(블로그 소개), `how-we-write.md`(제작 과정 공개), `llm-papers.md`(학습 경로. 글 하단 안내 순서는 `_data/llm_papers.yml`이므로 함께 고침). 제작 과정이나 자동 병합 방식을 바꾸면 `how-we-write.md`도 함께 고칩니다.
 - `_includes/comments.html`: giscus 댓글. `_config.yml`의 `giscus.category_id`가 비어 있으면 꺼져 있음
 - `search.json`, `search.html`: 블로그 내 검색 / `rss.xml`: 네이버용 RSS 2.0 / `feed.xml`: Atom (jekyll-feed)
 - 로컬 Ruby가 오래되어 로컬 빌드 대신 게시 후 실제 사이트에서 확인합니다.
