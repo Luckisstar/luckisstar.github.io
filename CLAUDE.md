@@ -77,6 +77,8 @@ categories: [opensource]
 
 인사이트 섹션 끝에는 운영자가 직접 의견을 덧붙일 수 있도록 `<!-- EDITOR_NOTE: ... -->` 주석을 남깁니다. 주석은 화면에 보이지 않으므로 그대로 게시해도 됩니다.
 
+운영자의 의견을 화면에 보이게 하려면 글의 front matter에 `editor_note: "의견"`을 추가합니다. "참고 링크" 바로 앞에 **편집자 한마디** 상자로 표시됩니다. **`editor_note`는 운영자가 직접 쓴 말만 담습니다. AI 에이전트는 이 값을 지어내거나 대신 채우지 않습니다.**
+
 ## Liquid 주의
 
 본문에 `{{`나 `{%`가 나오면(예: Helm, Go 템플릿, GitHub Actions의 `${{ }}`) Jekyll이 해석해 빌드가 깨집니다. 해당 부분을 `{% raw %}` … `{% endraw %}`로 감쌉니다. 마지막 줄의 목록 링크는 감싸지 않습니다.
@@ -94,5 +96,7 @@ categories: [opensource]
 
 - `_layouts/default.html`: 사이드바(카테고리 폴더, 검색창), 글 날짜·조회수, 이전/다음 글(`_includes/post-nav.html`), 방문자 카운터(Vercount)
 - `_includes/head-custom.html`: Google Analytics, 네이버 사이트 인증 태그 (삭제 금지: 검색엔진 소유 확인이 풀림)
+- `about.md`(블로그 소개), `how-we-write.md`(제작 과정 공개), `llm-papers.md`(학습 경로). 제작 과정이나 자동 병합 방식을 바꾸면 `how-we-write.md`도 함께 고칩니다.
+- `_includes/comments.html`: giscus 댓글. `_config.yml`의 `giscus.category_id`가 비어 있으면 꺼져 있음
 - `search.json`, `search.html`: 블로그 내 검색 / `rss.xml`: 네이버용 RSS 2.0 / `feed.xml`: Atom (jekyll-feed)
 - 로컬 Ruby가 오래되어 로컬 빌드 대신 게시 후 실제 사이트에서 확인합니다.
