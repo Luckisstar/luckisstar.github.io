@@ -638,7 +638,8 @@ items:
     sources:
       - https://github.com/google/elephant-goldfish-model
     proposed_at: 2026-11-16
-    status: approved
+    status: published
+    post: _posts/opensource/2026-12-30-elephant-goldfish-model.md
   - id: embeddings-vs-grep
     category: papers
     title: "Embeddings vs. Grep: 코드 검색에서 임베딩의 우위는 어디서 오는가"
