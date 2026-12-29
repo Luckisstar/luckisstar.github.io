@@ -30,9 +30,15 @@
       .pl-sub { display: block; color: #555; font-size: 14px; line-height: 1.5; margin-top: 2px; }
       .pl-meta { display: block; color: #999; font-size: 12px; margin-top: 4px; }
       section th, section td { word-break: keep-all; }
+      section > table { display: block; overflow-x: auto; }
       #visit-stats span, #page-stats span { font-variant-numeric: tabular-nums; }
       #visit-stats:has(span:empty), .pv-wrap:has(span:empty) { visibility: hidden; }
       .page-stats { margin-top: -10px; font-size: 13px; color: #888; }
+      .toc { margin: 20px 0 24px; padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 6px; font-size: 14px; }
+      .toc summary { cursor: pointer; font-weight: bold; }
+      .toc ul { list-style: none; margin: 8px 0 0; padding: 0; }
+      .toc li { margin: 0; line-height: 1.4; }
+      .toc a { display: block; padding: 5px 0; }
       .side-search input, .search-form input { width: 100%; box-sizing: border-box; padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; font: inherit; font-size: 14px; }
       .side-search { margin: 16px 0 0; }
       .search-form input { font-size: 16px; padding: 10px 12px; }
@@ -104,7 +110,8 @@
       </header>
       <section>
 
-      {% include content-with-note.html content=content %}
+      {% capture body_with_toc %}{% include toc.html content=content %}{% endcapture %}
+      {% include content-with-note.html content=body_with_toc %}
 
       {% if page.date %}
       <p id="page-stats" class="page-stats"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time><span class="pv-wrap"> · 조회수 <span id="vercount_value_page_pv"></span>회</span></p>

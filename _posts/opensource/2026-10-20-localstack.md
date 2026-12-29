@@ -1,22 +1,38 @@
 ---
 layout: default
-title: "[오픈소스 소개] LocalStack: 내 PC에서 돌리는 AWS 클라우드 에뮬레이터"
-description: "AWS 서비스를 내 PC와 CI에서 에뮬레이션하는 LocalStack의 동작 원리, Lambda·S3·DynamoDB 예제, 인증 토큰 정책 변경 등 최신 현황을 정리했습니다."
+title: "[오픈소스 소개] LocalStack: 인증 토큰이 필요해진 로컬 AWS 에뮬레이터, 계속 쓸까 옮길까"
+description: "LocalStack 인증 토큰 의무화와 요금제, 상황별 대안(AWS Emulator, Floci, MiniStack, moto)을 정리하고, 같은 테스트 코드를 MiniStack과 moto에서 직접 실행해 비교했습니다. lstk 설치와 Terraform, CI 예제도 담았습니다."
 date: 2026-10-20
+last_modified_at: 2026-12-29
 categories: [opensource]
 ---
 
-# [오픈소스 소개] LocalStack: 내 PC에서 돌리는 AWS 클라우드 에뮬레이터
+# [오픈소스 소개] LocalStack: 인증 토큰이 필요해진 로컬 AWS 에뮬레이터, 계속 쓸까 옮길까
 
 - **저장소:** [localstack/localstack](https://github.com/localstack/localstack) · [localstack.cloud](https://localstack.cloud) · [문서](https://docs.localstack.cloud)
+- **라이선스:** 보관된 저장소는 Apache License 2.0(README는 EULA 동의도 요구). 현재 배포되는 통합 이미지는 인증 토큰이 필요하고 요금제에 따라 사용 조건이 다릅니다.
 - **언어:** Python
 - **현황 (2026-10-20 기준):** GitHub 스타 약 6.5만 개, 마지막 릴리스 v4.14.0 (2026년 2월)
+- **수정 (2026-12-29):** 요금제를 다시 확인하고, 상황별 선택표와 대안 도구 비교, 직접 실행한 결과를 추가했습니다. 유지보수가 끝난 MinIO는 추천에서 뺐습니다.
 
 > **⚠️ 저장소가 보관(archived) 상태입니다.**
 > LocalStack 팀은 개발을 하나의 통합 이미지로 합치면서 2026년 3월 이 저장소를 **읽기 전용**으로 전환했습니다. v4.14.0(2026-02-26)이 이 저장소의 마지막 릴리스이고, 이후 버전은 `2026.03`, `2026.10.0`처럼 날짜 기반 버전으로 나옵니다.
 > 공식 블로그에 따르면 **2026년 3월 23일부터 최신 이미지는 인증 토큰(Auth Token)이 있어야 실행**됩니다. 비상업적 용도라면 이 저장소와 같은 기능을 가진 **무료 Hobby 플랜**을 쓸 수 있고, 상업적 용도는 유료 플랜이 필요합니다. 자세한 조건은 [요금제 페이지](https://www.localstack.cloud/pricing)를 확인하세요.
 > CLI도 바뀌었습니다. 기존 `localstack` CLI와 `awslocal`, `tflocal`, `cdklocal`은 deprecated 되었고 새 CLI인 **`lstk`**로 대체되는 중입니다.
 > 버그 제보와 기능 요청은 [GitHub Discussions](https://github.com/orgs/localstack/discussions)와 Slack 커뮤니티에서 받습니다.
+
+## 먼저 결론: 계속 쓸까, 옮길까
+
+| 내 상황 | 먼저 검토할 것 | 이유 |
+|---|---|---|
+| 개인 학습 | LocalStack Hobby | 비상업 용도는 무료이고 30개 이상 서비스 지원. 토큰만 발급받으면 됨 |
+| 회사, 유료 가능 | LocalStack Base 이상 | 상태 보존과 기본 IAM 검사 포함. 라이선스당 월 39달러(연간 결제)부터 상업적 사용 가능 |
+| 회사, 무료만 | [AWS Emulator](/opensource/2026/12/01/aws-emulator.html) | SDK 호출 테스트에 적합. AWS가 직접 만들고 라이선스가 CC0. 단, CloudFormation 충실도가 낮고 텔레메트리가 기본으로 켜져 있음 |
+| 기존 설정 유지 | Floci, MiniStack | 둘 다 MIT 라이선스, 계정과 토큰 불필요, 기본 포트 4566 |
+| Python 단위 테스트 | moto | 컨테이너 없이 테스트 프로세스 안에서 boto3 호출을 모킹 |
+| 배포 전 검증 | 실제 AWS 개발 계정 | 권한과 네트워크 동작은 에뮬레이터가 실제 AWS와 다를 수 있음 |
+
+요금은 2026-12-29에 확인한 [공식 요금제 페이지](https://www.localstack.cloud/pricing) 기준이고, 추천은 필자의 판단입니다. 대안끼리의 차이는 아래 [직접 실행한 결과](#직접-돌려-본-결과-같은-코드를-ministack과-moto에)와 [비교표](#비슷한-도구와-비교)에서 다룹니다.
 
 ## 한 줄 요약
 
@@ -461,21 +477,53 @@ curl -s localhost:4566/_localstack/diagnose | gzip -cf > diagnose.json.gz
 - 테스트마다 상태를 깨끗하게 시작하려면 `lstk reset`을 쓰고, 반대로 복잡한 초기 데이터가 필요하면 스냅샷으로 저장해 두고 불러오는 편이 빠릅니다.
 - 표준 이미지는 실행 중 의존성을 내려받을 수 있어서 완전 오프라인 환경에서는 제한이 있습니다. 완전 오프라인(air-gapped) 이미지는 Enterprise 플랜에서 제공합니다.
 
+## 직접 돌려 본 결과: 같은 코드를 MiniStack과 moto에
+
+LocalStack의 대안이 "엔드포인트만 바꾸면 된다"는 말대로 동작하는지, 예제 2와 비슷한 흐름을 boto3 스크립트로 만들어 엔드포인트만 바꿔 실행했습니다. 2026-12-29에 리눅스에서 `pip`로 설치한 MiniStack 1.6.5와 moto 5.2.7(서버 모드)로 확인한 결과입니다.
+
+| 확인한 동작 | MiniStack 1.6.5 | moto 5.2.7 서버 모드 |
+|---|---|---|
+| S3 업로드, 다운로드 | 성공 | 성공 |
+| SQS 전송, 수신 | 성공 | 성공 |
+| 너무 짧은 테이블 이름 | AWS처럼 `ValidationException` | **오류 없이 생성됨** |
+| 없는 IAM 역할 사용 | **오류 없이 생성됨** | 거부됨. moto의 기본 계정 ID는 `123456789012`라 다른 계정의 역할로 판단 |
+| Lambda 호출 | 성공(Docker 없이 로컬 실행) | 실행 못 함(Docker 필요) |
+| SQS로 Lambda 실행 | 성공 | 확인 못 함(위와 같은 이유) |
+
+테이블 이름은 `ab`로 시험했습니다(AWS는 3자 미만을 거부). IAM 역할은 존재하지 않는 `arn:aws:iam::000000000000:role/lambda-role`로 Lambda를 만들어 확인했습니다.
+
+```bash
+# MiniStack: 기본 포트 4566
+pip install ministack
+ministack
+
+# moto 서버 모드: 기본 포트 5000
+pip install 'moto[server]'
+moto_server
+```
+
+여기서 읽을 점은 두 가지입니다. 첫째, **도구마다 놓치는 오류가 다릅니다.** 이 실험에서 moto는 잘못된 테이블 이름을, MiniStack은 존재하지 않는 역할을 그대로 통과시켰습니다. 로컬 테스트가 통과해도 실제 AWS에서 실패할 수 있다는 뜻입니다. 둘째, 계정 ID `000000000000`을 코드에 적어 두었다면 moto로 옮길 때 고쳐야 합니다.
+
+실험 환경에 Docker가 없어 LocalStack, Floci, AWS Emulator는 실행하지 못했습니다. 이 도구들에 대한 설명은 공식 자료 기준입니다. 이 글의 `lstk` 명령 예제도 공식 문서를 바탕으로 했으며 직접 실행하지는 않았습니다.
+
 ## 비슷한 도구와 비교
 
-| 항목 | LocalStack | moto | AWS SAM CLI (`sam local`) | 실제 AWS 개발 계정 |
-|---|---|---|---|---|
-| 형태 | Docker 컨테이너 에뮬레이터 | Python 라이브러리(서버 모드도 있음) | Lambda/API Gateway 로컬 실행 도구 | 진짜 클라우드 |
-| 범위 | 여러 서비스를 하나의 엔드포인트로 | 많은 서비스의 API를 모킹 | 주로 Lambda 함수 실행 | 모든 서비스 |
-| 언어 제약 | 없음(HTTP API) | 테스트 코드에 쓰기는 Python 중심 | 없음 | 없음 |
-| IaC 연동 | Terraform, CDK, SAM 등 | 제한적 | SAM/CloudFormation 템플릿 | 전부 |
-| 충실도 | 높은 편, 서비스별 차이 | API 응답 수준 모킹 | Lambda 런타임은 실제와 유사 | 100% |
-| 비용 | 비상업 무료, 상업 유료 | 무료 오픈소스 | 무료 | 사용량 과금 |
-| 오프라인 | 제한적(라이선스 확인 필요) | 가능 | 가능(이미지 받은 뒤) | 불가 |
+| 항목 | LocalStack | AWS Emulator | Floci | MiniStack | moto |
+|---|---|---|---|---|---|
+| 비용·라이선스 | Hobby 무료(비상업), 상업 유료 | 무료, CC0(vendor는 Apache-2.0) | 무료, MIT | 무료, MIT | 무료, Apache-2.0 |
+| 계정·토큰 | 필요 | 불필요 | 불필요 | 불필요 | 불필요 |
+| 형태 | Docker 컨테이너 | 리눅스 실행 파일, 직접 빌드하는 Docker | Docker 컨테이너, CLI | Python 패키지, Docker | Python 라이브러리, 서버 모드 |
+| 기본 포트 | 4566 | 9297(HTTPS) | 4566 | 4566 | 5000(서버 모드) |
+| 상태 보존 | 유료 플랜 | 문서에 기능 없음 | 지원(기본은 메모리) | 이 글에서 확인하지 않음 | 이 글에서 확인하지 않음 |
+| IAM 검사 | Base부터 기본 기능 제공 | AWS와 같게 평가하지 않음 | 기본은 느슨함 | `AUTH=true`일 때 적용 | 이 글에서 확인하지 않음 |
 
-- **moto**는 Python 단위 테스트에서 boto3 호출을 가로채는 용도로 가볍고 빠릅니다. 서비스 간 연동(예: SQS가 Lambda를 실제로 호출)까지 보려면 LocalStack 쪽이 맞습니다.
-- **SAM CLI**는 Lambda 함수 하나를 로컬에서 돌려 보는 데 특화되어 있습니다. 함수가 호출하는 S3, DynamoDB까지 로컬로 두려면 LocalStack과 함께 쓰는 경우가 많습니다.
-- **실제 AWS 개발 계정**은 충실도가 완벽하지만 피드백 속도와 비용, 계정 관리 부담이 있습니다. 최종 검증 단계로는 여전히 필요합니다.
+LocalStack 요금제, AWS Emulator, Floci, MiniStack 열은 각 공식 페이지와 README 기준이고, 일부는 2026년 10~12월에 저장된 사본으로 확인했습니다. 도입 전에 최신 README를 다시 확인하세요.
+
+- **[AWS Emulator](/opensource/2026/12/01/aws-emulator.html)**는 서비스별 충실도 점수를 공개한다는 점이 다릅니다. 설치법과 점수 집계는 별도 글에 정리했습니다.
+- **[Floci](https://github.com/floci-io/floci)**는 README에서 스스로를 LocalStack Community의 대체재로 소개합니다. 이미지만 바꾸고 `LOCALSTACK_HOST` 같은 환경 변수는 자동 변환된다고 설명합니다.
+- **[MiniStack](https://github.com/ministackorg/ministack)**은 `pip`로 설치할 수 있어 Docker 없이 시작하기 쉽습니다. README는 60개 이상 서비스를 지원한다고 밝힙니다.
+- **[moto](https://moto.readthedocs.io/en/latest/)**는 Python 단위 테스트에서 가볍게 쓰기 좋습니다. 다른 언어에서는 서버 모드로 접속합니다.
+- **AWS SAM CLI**(`sam local`)는 Lambda 함수 하나를 로컬에서 디버깅하는 용도에 가깝습니다. 일반적으로 알려진 특징 기준입니다.
 
 ## 장점과 한계
 
@@ -489,11 +537,21 @@ curl -s localhost:4566/_localstack/diagnose | gzip -cf > diagnose.json.gz
 **한계**
 
 - **오픈소스 저장소는 보관 상태**입니다. 이 저장소의 코드는 v4.14.0에서 멈췄고, 최신 기능과 보안 수정은 토큰이 필요한 통합 이미지로만 나옵니다. 공식 블로그는 커뮤니티 사용자에게 "인증 방식으로 옮기거나, 예전 태그에 고정하고 그 부담을 감수"하는 두 가지 길을 제시합니다.
-- **무료 범위가 좁아졌습니다.** Hobby 플랜은 무료지만 상업적 사용이 금지되어 있습니다. 회사 업무라면 Base(라이선스당 월 39달러, 연간 결제 기준)부터 검토해야 합니다. 가격은 바뀔 수 있으니 공식 페이지를 확인하세요.
+- **무료 범위가 좁아졌습니다.** Hobby 플랜은 무료지만 상업적 사용이 금지되어 있습니다. 회사 업무라면 Base(2026-12-29 기준 라이선스당 월 39달러, 연간 결제. 월간 결제는 45달러)부터 검토해야 합니다.
 - **기능별 유료 구분:** 영속성, IAM 정책 강제, Lambda Layers, CDK 에셋 배포 등은 유료 플랜 기능입니다.
 - **에뮬레이션 충실도:** 실제 AWS와 100% 같지 않습니다. 예를 들어 Lambda 응답 스트리밍은 지원하지 않고, IAM 역할은 존재 여부를 확인하지 않으며, 서비스별 미구현 API가 있습니다. 로컬 통과가 실제 환경 통과를 보장하지는 않습니다.
 - **인터넷 의존:** 시작할 때 라이선스 서버 접속이 필요해서 폐쇄망에서는 Enterprise 오프라인 이미지가 아니면 쓰기 어렵습니다.
 - **리소스 사용:** Lambda마다 컨테이너가 뜨므로 노트북 메모리와 CPU를 꽤 씁니다. `SERVICES`로 필요한 서비스만 올리는 습관이 도움이 됩니다.
+
+## 인사이트
+
+**실무에 주는 의미: 도구 선택보다 "바꾸기 쉬운 구조"가 먼저입니다.** LocalStack의 정책이 바뀌자, 인증 토큰 없이 이미지를 받아 쓰던 CI는 설정을 고쳐야 했습니다. 엔드포인트를 `AWS_ENDPOINT_URL` 환경 변수 하나로 관리하고, 계정 ID와 포트를 코드에 적지 않으면 다음에 도구를 바꿀 때 비용이 줄어듭니다. 위 실험에서도 S3와 SQS 코드는 그대로 통했고, 계정 ID를 적어 둔 부분만 문제가 됐습니다.
+
+**한계와 반론: "무료 대체재"가 같은 품질을 뜻하지는 않습니다.** 지원 서비스 수는 각 프로젝트가 밝힌 값이고, 이름만 지원하는지 실제 동작까지 맞는지는 따로 확인해야 합니다. 필자의 판단으로는 자주 쓰는 API 호출과 **실패해야 하는 요청**을 함께 담은 짧은 점검 스크립트를 먼저 만들고, 후보 도구와 실제 AWS에 똑같이 돌려 보는 것이 가장 확실한 선택 방법입니다.
+
+**앞으로 지켜볼 점.** AWS Emulator의 CloudFormation 충실도가 올라가고 공식 Docker 이미지가 나오면, 무료로 써야 하는 회사 프로젝트의 기본 선택이 바뀔 수 있습니다.
+
+<!-- EDITOR_NOTE: 운영자가 직접 써 본 경험이나 의견을 여기에 추가하세요. -->
 
 ## 이런 분께 추천 / 이런 경우엔 다른 도구
 
@@ -508,7 +566,7 @@ curl -s localhost:4566/_localstack/diagnose | gzip -cf > diagnose.json.gz
 
 - Python 단위 테스트에서 boto3 호출만 가볍게 막고 싶다면 **moto**가 더 간단합니다.
 - Lambda 함수 하나만 로컬에서 디버깅하면 된다면 **SAM CLI**로 충분합니다.
-- 무료 오픈소스만 써야 하는 회사 정책이 있다면, 보관된 v4.x 이미지에 고정하는 대신 moto나 서비스별 로컬 대체재(예: DynamoDB Local, MinIO)를 조합하는 방안을 검토해 보세요.
+- 무료 도구만 써야 하는 회사 정책이 있다면, 보관된 v4.x 이미지에 고정하는 대신 **AWS Emulator, Floci, MiniStack, moto** 중에서 고르세요. MinIO는 [2026년 4월 25일 저장소가 보관되고 유지보수가 끝나](https://github.com/minio/minio) 새로 도입하기에는 권하지 않습니다.
 - 결제, 보안, 네트워크 정책처럼 실제 동작이 중요한 부분은 결국 **실제 AWS 개발 계정**에서 검증해야 합니다.
 
 ## 참고 링크
@@ -531,6 +589,10 @@ curl -s localhost:4566/_localstack/diagnose | gzip -cf > diagnose.json.gz
 - [엔드포인트 접근(네트워킹)](https://docs.localstack.cloud/aws/customization/networking/accessing-endpoint-url/)
 - [Lambda](https://docs.localstack.cloud/aws/services/lambda/)
 - [요금제](https://www.localstack.cloud/pricing)
+- [AWS Emulator](https://github.com/aws/aws-emulator)
+- [Floci](https://github.com/floci-io/floci)
+- [MiniStack](https://github.com/ministackorg/ministack)
+- [moto 서버 모드](https://moto.readthedocs.io/en/latest/docs/server_mode.html)
 - [단일 이미지 전환 안내 (블로그)](https://blog.localstack.cloud/localstack-single-image-next-steps/)
 
 [← 오픈소스 소개 목록]({{ "/opensource.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
