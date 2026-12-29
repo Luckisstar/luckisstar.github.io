@@ -1,16 +1,52 @@
 ---
 layout: default
-title: "[기술 소개] LLM 양자화 해설: GPTQ, AWQ, GGUF로 내 PC에서 모델 돌리기"
-description: "비트 수와 메모리 계산, PTQ와 QAT, 가중치·활성값 양자화의 차이, GPTQ·AWQ·LLM.int8 원 논문 수치, GGUF K-quant 구조, 퍼플렉시티와 KLD로 품질 재는 법을 정리하고 Qwen2.5-1.5B로 직접 양자화해 측정했습니다."
+title: "[기술 소개] LLM 양자화 직접 측정: GGUF 6개 형식의 크기와 품질, GPTQ·AWQ와 고르는 법"
+description: "Qwen2.5-1.5B를 GGUF 6개 형식으로 직접 양자화해 크기, 품질, 속도를 쟀습니다. Q4_K_M은 원본의 31% 크기에 퍼플렉시티 4.1% 증가였습니다. 상황별 선택표와 8B·32B·70B 메모리 계산, GPTQ·AWQ 원리도 정리했습니다."
 date: 2026-10-24 00:24:00 +0900
+last_modified_at: 2026-12-29
 categories: [tech]
 ---
 
-# [기술 소개] LLM 양자화 해설: GPTQ, AWQ, GGUF로 내 PC에서 모델 돌리기
+# [기술 소개] LLM 양자화 직접 측정: GGUF 6개 형식의 크기와 품질, GPTQ·AWQ와 고르는 법
 
 - **주요 출처:** [GPTQ (arXiv:2210.17323, ICLR 2023)](https://arxiv.org/abs/2210.17323) · [AWQ (arXiv:2306.00978, MLSys 2024)](https://arxiv.org/abs/2306.00978) · [LLM.int8() (arXiv:2208.07339, NeurIPS 2022)](https://arxiv.org/abs/2208.07339) · [llama.cpp 양자화 README](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md) · [llama.cpp 퍼플렉시티 README](https://github.com/ggml-org/llama.cpp/blob/master/tools/perplexity/README.md) · [GGUF 명세](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md) · [Hugging Face Transformers 양자화 문서](https://huggingface.co/docs/transformers/main/en/quantization/overview) · [vLLM 양자화 문서](https://docs.vllm.ai/en/latest/features/quantization/)
 - **한눈에 (2026-10-24 기준):** 8B 모델은 FP16으로 약 16GB지만, llama.cpp README 기준 Llama-3.1-8B의 Q4_K_M 파일은 4.58GiB입니다. 이때 품질 손실은 퍼플렉시티 기준 약 3%(LLaMA 3 8B, 6.233에서 +0.175)입니다. 필자가 Qwen2.5-1.5B-Instruct로 직접 재 본 결과는 Q4_K_M에서 +4.1%(중요도 행렬 적용 시 +2.8%), Q2_K에서 +63%(적용 시 +39%)였습니다.
 - **주의 (2026-10-24 기준):** 한때 표준 도구였던 [AutoGPTQ](https://github.com/AutoGPTQ/AutoGPTQ)(마지막 푸시 2025-04-11)와 [AutoAWQ](https://github.com/casper-hansen/AutoAWQ)(마지막 푸시 2025-05-11)는 둘 다 보관(archived) 상태입니다. Transformers 문서는 GPTQ에 GPT-QModel을, vLLM 문서는 AWQ에 llm-compressor를 권합니다. 옛 튜토리얼의 `pip install auto-gptq`나 `autoawq`를 그대로 따라 하지 않는 편이 좋습니다.
+
+## 먼저 결론: 어떤 형식을 고를까
+
+**내 PC에서 돌린다면 Q4_K_M에서 시작하고, 메모리가 남으면 Q6_K나 Q8_0으로 올리세요.** 직접 양자화해 보니 Q4_K_M은 파일이 원본의 31%로 줄고 퍼플렉시티는 4.1% 늘었습니다. 다음 1순위 토큰은 열 번 중 아홉 번꼴로 원본과 같았습니다. 반면 Q2_K는 세 번 중 한 번꼴로 달라졌습니다.
+
+![Qwen2.5-1.5B 양자화 형식별로 다음 1순위 토큰이 원본과 다른 비율. Q8_0 1.3%, Q6_K 4%, Q4_K_M 9.3%, Q4_0 12.2%, Q3_K_M 16.7%, Q2_K 32.8%](/assets/images/llm-quantization-top1.svg)
+
+1.5B 모델 하나를 영어 위키 텍스트로 잰 결과입니다. 더 큰 모델이나 한국어, 코드에서는 다를 수 있습니다. 측정 방법과 전체 수치는 [직접 해 본 실험](#직접-해-본-실험-qwen25-15b-instruct를-gguf로-양자화)에 있습니다.
+
+### 상황별 선택표
+
+| 상황 | 추천 | 이유 |
+|---|---|---|
+| Mac, CPU, 게임용 GPU | GGUF Q4_K_M부터 | 필자 실험과 llama.cpp README 모두 퍼플렉시티 증가 약 3~4% |
+| 메모리 여유 | Q5_K_M, Q6_K, Q8_0 | 필자 실험에서 Q6_K의 퍼플렉시티 증가는 0.4% |
+| 메모리 부족 | imatrix를 적용한 Q3_K_M이나 IQ 계열 | 3비트대는 imatrix 유무 차이가 큼 |
+| 3B 이하 모델 | Q4_K_M 이상 | 필자의 1.5B 실험에서 Q2_K는 손실이 매우 컸음 |
+| GPU 서빙, 요청 적음 | W4A16 (llm-compressor의 GPTQ, AWQ) | 대역폭 병목인 생성 단계에서 이득 |
+| GPU 서빙, 요청 많음 | FP8 W8A8 (Ada, Hopper) | 계산 병목인 큰 배치와 프리필에서 이득 |
+| 적은 GPU로 미세조정 | bitsandbytes NF4 + LoRA(QLoRA) | 양자화 모델 위에서 어댑터 학습 가능 |
+| 저정밀도 공식 배포 | 공식 가중치 그대로 | QAT 이점을 지키려면 재양자화하지 않음 |
+
+추천은 필자의 판단입니다. 같은 메모리라면 "큰 모델을 낮은 비트로"와 "작은 모델을 높은 비트로" 중 무엇이 나을지는 모델마다 다릅니다. GPTQ 논문은 큰 모델일수록 양자화가 쉽다고 보고했지만, 이 결론이 최신 모델의 4비트 이하 구간에도 그대로 성립하는지는 모델마다 직접 확인해야 합니다. 필자는 4비트 근처까지는 큰 모델 쪽이 유리하고, 3비트 아래로 내려가야 할 정도라면 한 단계 작은 모델의 Q4~Q6을 함께 비교해 보는 편이 안전하다고 봅니다.
+
+### 내 메모리에 들어갈까
+
+가중치 파일의 대략적인 크기입니다. llama.cpp README의 Llama-3.1-8B BPW(가중치당 비트 수)를 써서 `파라미터 수 × BPW ÷ 8`로 계산했습니다.
+
+| 모델 | Q4_K_M | Q6_K | Q8_0 | FP16 |
+|---|---|---|---|---|
+| 8B | 4.9GB | 6.6GB | 8.5GB | 16.0GB |
+| 32B | 19.6GB | 26.3GB | 34.0GB | 64.0GB |
+| 70B | 42.8GB | 57.4GB | 74.4GB | 140.0GB |
+
+실행할 때는 여기에 KV 캐시와 런타임 메모리가 더 필요합니다. BPW는 모델 구조에 따라 달라지므로, 내려받기 전에 실제 파일 크기를 확인하세요. 계산 원리는 [메모리 계산](#1-메모리-계산-파라미터-수--비트-수--8)에서 설명합니다.
 
 ## 한 줄 요약
 
@@ -243,23 +279,6 @@ model.save_pretrained(SAVE_DIR, save_compressed=True)
 ```
 
 `lm_head`(출력층)를 양자화 대상에서 빼는 점이 llama.cpp가 출력층에 더 높은 비트를 주는 것과 같은 판단입니다.
-
-## 선택 가이드
-
-필자의 판단으로 정리하면 다음과 같습니다. 출발점은 "메모리 = 가중치 파일 + KV 캐시 + 런타임 여유"를 내 기기에 맞추는 것입니다.
-
-| 상황 | 추천 | 이유 |
-|---|---|---|
-| Mac, CPU, 소비자 GPU | GGUF Q4_K_M부터 | 위 실험과 README 모두 손실 약 3~4%에 크기 3분의 1 |
-| 메모리 여유 있음 | Q5_K_M, Q6_K, Q8_0 | Q6_K부터는 사실상 무손실 |
-| 메모리가 빠듯함 | imatrix를 적용한 Q3_K_M이나 IQ 계열 | 3비트대는 imatrix 유무 차이가 큼 |
-| 작은 모델(3B 이하) | Q4_K_M 이상 유지 | 작은 모델은 비트 감소에 민감. Q2_K는 피함 |
-| NVIDIA GPU 서빙, 요청 적음 | W4A16 (GPTQ, AWQ via llm-compressor) | 대역폭 병목인 생성 단계에서 이득 |
-| NVIDIA GPU 서빙, 요청 많음 | FP8 W8A8 (Ada, Hopper) | 계산 병목인 큰 배치와 프리필에서 이득 |
-| 적은 GPU로 미세조정 | bitsandbytes NF4 + LoRA(QLoRA) | 양자화 모델 위에서 어댑터 학습 가능 |
-| 제작사가 저정밀도로 배포 | 공식 가중치 그대로 | QAT 이점을 지키려면 재양자화하지 않음 |
-
-같은 메모리라면 "큰 모델을 낮은 비트로"와 "작은 모델을 높은 비트로" 중 무엇이 나을지도 자주 나오는 질문입니다. GPTQ 논문은 큰 모델일수록 양자화가 쉽다고 보고했지만, 이 결론이 최신 모델의 4비트 이하 구간에도 그대로 성립하는지는 모델마다 직접 확인해야 합니다. 필자는 4비트 근처까지는 큰 모델 쪽이 유리하고, 3비트 아래로 내려가야 할 정도라면 한 단계 작은 모델의 Q4~Q6을 함께 비교해 보는 편이 안전하다고 봅니다.
 
 ## 한계와 논란
 

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 364" role="img" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<title>양자화 형식별 1순위 토큰이 원본과 다른 비율</title>
+<rect width="400" height="364" fill="#fff"/>
+<text x="10" y="24" font-size="16" font-weight="700" fill="#222">Q4_K_M 아래로는 원본과 빠르게 달라진다</text>
+<text x="10" y="45" font-size="12.5" fill="#555">막대: 다음 1순위 토큰이 원본과 다른 비율(낮을수록 좋음)</text>
+<text x="10" y="67" font-size="12" fill="#666">형식</text><text x="128" y="67" font-size="12" fill="#666" text-anchor="end">파일 크기</text>
+<line x1="138" x2="138" y1="74" y2="330" stroke="#bbb"/>
+<text x="10" y="98" font-size="14" fill="#222">F16 원본</text><text x="128" y="98" font-size="13" fill="#444" text-anchor="end">100%</text>
+<text x="144.0" y="98" font-size="13" fill="#222">0%</text>
+<text x="10" y="134" font-size="14" fill="#222">Q8_0</text><text x="128" y="134" font-size="13" fill="#444" text-anchor="end">53%</text>
+<path d="M138 120h3.4a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-3.4z" fill="#b4bcc4"/>
+<text x="151.4" y="134" font-size="13" fill="#222">1.3%</text>
+<text x="10" y="170" font-size="14" fill="#222">Q6_K</text><text x="128" y="170" font-size="13" fill="#444" text-anchor="end">41%</text>
+<path d="M138 156h18.9a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-18.9z" fill="#b4bcc4"/>
+<text x="166.9" y="170" font-size="13" fill="#222">4%</text>
+<text x="10" y="206" font-size="14" fill="#222" font-weight="700">Q4_K_M</text><text x="128" y="206" font-size="13" fill="#444" text-anchor="end" font-weight="700">31%</text>
+<path d="M138 192h49.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-49.1z" fill="#267CB9"/>
+<text x="197.1" y="206" font-size="13" fill="#222" font-weight="700">9.3%</text>
+<text x="10" y="242" font-size="14" fill="#222">Q4_0</text><text x="128" y="242" font-size="13" fill="#444" text-anchor="end">30%</text>
+<path d="M138 228h65.7a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-65.7z" fill="#b4bcc4"/>
+<text x="213.7" y="242" font-size="13" fill="#222">12.2%</text>
+<text x="10" y="278" font-size="14" fill="#222">Q3_K_M</text><text x="128" y="278" font-size="13" fill="#444" text-anchor="end">26%</text>
+<path d="M138 264h91.4a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-91.4z" fill="#b4bcc4"/>
+<text x="239.4" y="278" font-size="13" fill="#222">16.7%</text>
+<text x="10" y="314" font-size="14" fill="#222">Q2_K</text><text x="128" y="314" font-size="13" fill="#444" text-anchor="end">21%</text>
+<path d="M138 300h183.4a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-183.4z" fill="#b4bcc4"/>
+<text x="331.4" y="314" font-size="13" fill="#222">32.8%</text>
+<text x="10" y="352" font-size="11" fill="#666">Qwen2.5-1.5B-Instruct, WikiText-2 100청크, imatrix 없음. 2026-10-24 측정</text></svg>
