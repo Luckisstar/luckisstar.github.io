@@ -1,0 +1,37 @@
+{% comment %} 본문의 [제목](https://www.youtube.com/watch?v=ID){: .yt-video} 링크를 미리보기 그림으로 바꾸고, 누를 때만 재생기를 불러온다. 스크립트가 꺼져 있으면 일반 링크로 남는다. {% endcomment %}
+{%- if content contains "yt-video" -%}
+<script>
+  (function () {
+    document.querySelectorAll("section a.yt-video").forEach(function (a) {
+      var m = a.href.match(/[?&]v=([\w-]{11})(?:&|$)/);
+      if (!m) return;
+      var title = a.textContent;
+      var img = document.createElement("img");
+      img.src = "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg";
+      img.alt = "";
+      img.loading = "lazy";
+      img.onerror = function () { img.remove(); };
+      var label = document.createElement("span");
+      label.className = "yt-label";
+      label.textContent = "▶ " + title;
+      a.textContent = "";
+      a.append(img, label);
+      a.classList.add("yt-ready");
+      a.setAttribute("aria-label", "영상 재생: " + title);
+      a.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var f = document.createElement("iframe");
+        f.className = "yt-frame";
+        f.src = "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0";
+        f.title = title;
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.allowFullscreen = true;
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        a.replaceWith(f);
+        f.focus();
+      });
+    });
+  })();
+</script>
+{%- endif -%}

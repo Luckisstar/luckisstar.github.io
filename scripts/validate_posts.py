@@ -24,7 +24,7 @@ CATEGORIES = {
 }
 # 제목 접두어가 카테고리 이름과 다른 경우
 TITLE_PREFIX = {"agents": "AI 에이전트"}
-PLACEHOLDERS = ["YYYY-MM-DD", "YYYY년", "owner/repo", "](https://)", "arxiv.org/abs/)", "XXXX.XXXXX", "N개", "vX.Y.Z"]
+PLACEHOLDERS = ["YYYY-MM-DD", "YYYY년", "owner/repo", "](https://)", "arxiv.org/abs/)", "XXXX.XXXXX", "N개", "vX.Y.Z", "VIDEO_ID"]
 FOOTER_RE = re.compile(r'^\[← (.+) 목록\]\(\{\{ "/([a-z]+)\.html" \| relative_url \}\}\) · \[Home\]\(\{\{ "/" \| relative_url \}\}\)$')
 ALLOWED_LIQUID = re.compile(r'\{\{ "/[a-z]*(\.html)?" \| relative_url \}\}')
 
@@ -127,6 +127,16 @@ def check(path):
             ln = next(i for i, l in enumerate(text.splitlines(), 1) if token in ALLOWED_LIQUID.sub("", l) and "raw %}" not in l)
             errors.append(f"raw 블록 밖에 Liquid 구문 '{token}' 있음 ({ln}행 부근): {{% raw %}}로 감싸야 함")
             break
+
+    # 소개 영상: 정해진 링크 형식으로 글마다 1개까지
+    videos = re.findall(r"\]\(([^)]*)\)\{:\s*\.yt-video\s*\}", body)
+    if len(videos) > 1:
+        errors.append(f"소개 영상은 글마다 1개까지 (현재 {len(videos)}개)")
+    for url in videos:
+        if not re.fullmatch(r"https://www\.youtube\.com/watch\?v=[\w-]{11}", url):
+            errors.append(f"소개 영상 주소 형식 오류: {url}")
+    if strict and "<iframe" in re.sub(r"```.*?```|`[^`\n]*`", "", body, flags=re.S):
+        errors.append("본문에 <iframe>을 직접 쓰지 않음: CLAUDE.md의 '소개 영상' 형식을 사용")
 
     fences = [l for l in lines if l.lstrip().startswith("```")]
     if len(fences) % 2:
