@@ -1,0 +1,22 @@
+# "LLM 기초 논문 10편 학습 경로"의 순서. 글 하단 안내(_includes/learning-path.html)에 쓴다.
+# 순서나 글을 바꾸면 llm-papers.md도 함께 고친다.
+- name: Attention Is All You Need
+  url: /papers/2026/10/24/transformer.html
+- name: Chinchilla
+  url: /papers/2026/10/24/chinchilla.html
+- name: Chain-of-Thought
+  url: /papers/2026/10/24/chain-of-thought.html
+- name: InstructGPT
+  url: /papers/2026/10/24/instructgpt.html
+- name: DPO
+  url: /papers/2026/10/24/dpo.html
+- name: LoRA
+  url: /papers/2026/10/24/lora.html
+- name: RAG
+  url: /papers/2026/10/24/rag.html
+- name: ReAct
+  url: /papers/2026/10/24/react.html
+- name: Toolformer
+  url: /papers/2026/10/24/toolformer.html
+- name: SWE-bench
+  url: /papers/2026/10/24/swe-bench.html

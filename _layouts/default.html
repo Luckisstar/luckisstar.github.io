@@ -50,6 +50,8 @@
       .search-snippet mark { background: #fff3a8; padding: 0 1px; }
       .editor-note { margin: 24px 0; padding: 14px 18px; border-left: 4px solid #267CB9; background: #f4f8fb; border-radius: 0 6px 6px 0; }
       .editor-note p { margin: 8px 0 0; }
+      .learning-path { margin: 32px 0 0; padding: 14px 18px; border: 1px solid #e5e5e5; border-radius: 6px; font-size: 14px; }
+      .learning-path p { margin: 8px 0 0; }
       .comments { margin-top: 32px; }
       .side-links { margin: 0 0 12px; }
       .post-nav { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e5e5; }
@@ -129,6 +131,7 @@
           }).observe(pv, { childList: true, characterData: true, subtree: true });
         })();
       </script>
+      {% include learning-path.html %}
       {% include post-nav.html %}
       {% include comments.html %}
       {% endif %}

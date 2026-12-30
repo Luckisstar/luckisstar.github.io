@@ -1,0 +1,13 @@
+{% comment %} _data/llm_papers.yml에 있는 글이면 학습 경로에서의 순서와 이전/다음 논문을 보여 준다. {% endcomment %}
+{% for item in site.data.llm_papers %}
+{% if item.url == page.url %}
+{% assign lp_next = site.data.llm_papers[forloop.index] %}
+<aside class="learning-path">
+  <strong>🧭 <a href="{{ "/llm-papers.html" | relative_url }}">LLM 기초 논문 학습 경로</a></strong> · {{ forloop.length }}편 중 {{ forloop.index }}번째
+  <p>
+    {% unless forloop.first %}{% assign lp_prev_idx = forloop.index0 | minus: 1 %}{% assign lp_prev = site.data.llm_papers[lp_prev_idx] %}이전 논문: <a href="{{ lp_prev.url | relative_url }}">{{ lp_prev.name }}</a><br>{% endunless %}
+    {% if lp_next %}다음 논문: <a href="{{ lp_next.url | relative_url }}">{{ lp_next.name }}</a>{% else %}마지막 논문입니다. <a href="{{ "/llm-papers.html" | relative_url }}">다음에 읽을 글 보기</a>{% endif %}
+  </p>
+</aside>
+{% endif %}
+{% endfor %}
