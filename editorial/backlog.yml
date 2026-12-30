@@ -8,14 +8,14 @@
 #
 # 필드:
 #   id:          영문 소문자 슬러그(글 파일 이름에도 사용). 대기열 안에서 유일해야 함
-#   category:    llm | papers | tech | opensource
+#   category:    llm | agents | papers | tech | opensource
 #   title:       가제(한국어)
 #   why:         지금 이 주제를 다룰 이유(1~2문장)
 #   angle:       글에서 강조할 관점이나 인사이트 방향(선택)
 #   sources:     1차 출처 URL 목록(논문, 저장소, 공식 발표 등)
 #   proposed_at: 제안일(YYYY-MM-DD)
 #   priority:    high | normal (선택, 기본 normal)
-#   expires:     이 날짜가 지나면 쓰지 않음(선택, LLM 소식용. 보통 발표일 + 14일)
+#   expires:     이 날짜가 지나면 쓰지 않음(선택, LLM·에이전트 소식용. 보통 발표일 + 14일)
 #   post:        게시된 글 경로(published일 때)
 
 items:
@@ -51,7 +51,7 @@ items:
     status: published
     post: _posts/tech/2026-10-24-agent-skills-aaif.md
   - id: claude-duet
-    category: llm
+    category: agents
     title: "Claude Duet: 백그라운드에서 일하고 행동 전에 묻는 '능동형 에이전트' 앱"
     why: "Anthropic이 2026-10-21 Claude Duet 연구 프리뷰를 공개했습니다(미국 Pro·Max 대기자 명단). 같은 시기 다른 회사들도 능동형 에이전트 제품을 내놓아, 챗봇에서 상시 동작 에이전트로 넘어가는 흐름을 보여 주는 사례입니다."
     angle: "연결된 앱 감시, 아침 브리핑, 행동 전 승인 같은 설계를 공식 발표 기준으로 정리하고, 백그라운드 확인이 사용량 한도를 쓰는 점과 프리뷰의 한계를 앞부분에 표시합니다. 개발자 관점에서는 '사람 승인 루프' 설계 사례로 읽습니다."
@@ -59,7 +59,7 @@ items:
       - https://claude.com/blog/claude-duet
     proposed_at: 2026-10-24
     status: published
-    post: _posts/llm/2026-10-24-claude-duet.md
+    post: _posts/agents/2026-10-24-claude-duet.md
   - id: orca
     category: opensource
     title: "Orca: 여러 코딩 에이전트를 워크트리별로 병렬 실행하고 관리하는 작업 공간"
@@ -896,7 +896,7 @@ items:
     status: published
     post: _posts/llm/2026-12-25-mistral-5-nano-flash.md
   - id: openai-skydive
-    category: llm
+    category: agents
     title: "OpenAI Skydive: 말하면 바로 클릭하는 '실시간 컴퓨터 사용' 인터페이스"
     why: "OpenAI가 2026-12-14 ChatGPT macOS 데스크톱 앱(Pro, Business Premium)에 공개했고 2026-12-18 Windows로 확대했습니다. 기존 ChatGPT 컴퓨터 사용 기능보다 10배 넘게 빠르다고 밝혔으며, 공개 직후 오픈소스 대안 freefall이 2026-12-21 기준 GitHub 스타 약 3.6만 개를 받을 만큼 화제가 됐습니다."
     angle: "음성·텍스트 지시로 화면을 보고 클릭하는 동작 방식, 화면 위 주석 오버레이, 별도로 설계했다는 '더 빠른 안전 스택'과 공식 한계 항목, 지역별 제공 범위(EEA·영국·스위스 Pro 제외)를 정리합니다. 스크린샷 기반 컴퓨터 사용의 속도 문제를 다룬 Hybrid Computer Use 글, GPT-6.1 Terra 글과 연결하고, 사람이 지켜보며 개입하는 '협업형' 설계가 완전 자율 에이전트와 무엇이 다른지 짚습니다."
@@ -971,7 +971,7 @@ items:
     expires: 2027-01-24
     status: approved
   - id: gemini-agent
-    category: llm
+    category: agents
     title: "Gemini 에이전트: 한국도 무료로 시작, 전화 대행과 결제는 아직 제외"
     why: "Google이 2026-12-14 Gemini 앱의 새 에이전트를 공개했습니다. 공식 발표 기준 미국, 캐나다, 호주, 한국의 대상 사용자에게 무료로 제공됩니다."
     angle: "한국에서 되는 기능과 안 되는 기능(전화 대행, Google Pay 결제)을 먼저 나누고, 앱 연결 권한과 비밀번호 관리자 로그인의 위험을 짚습니다. Claude Duet 글과 비교합니다."
@@ -993,7 +993,7 @@ items:
     expires: 2027-01-24
     status: approved
   - id: claude-duet-ga
-    category: llm
+    category: agents
     title: "Claude Duet 정식 출시: 한국도 유료 요금제면 대기 없이 사용"
     why: "Anthropic이 2026-12-10 Claude Duet의 연구 프리뷰를 끝냈습니다. 공식 변경 기록 기준 Pro, Max, Ultra, Team에서 대기자 명단 없이 쓸 수 있고(도움말 기준 한국 포함 153개국, EEA·영국·스위스 제외) Mac 앱이 추가됐으며, 2026-12-21에는 모델과 effort를 고를 수 있게 됐습니다. 블로그의 기존 Duet 글은 '미국 Pro·Max 대기자 명단' 상태로 남아 있습니다."
     angle: "프리뷰 때와 달라진 점을 표로 정리하고, 한국에서 쓸 수 있는 조건(요금제, 결제 국가 기준)을 맨 앞에 적습니다. 예약 작업처럼 먼저 묻지 않고 실행하는 경우와 사용량 한도를 짚고, Gemini 에이전트와 비교합니다. 기존 Duet 글에는 후속 글 링크를 답니다."
@@ -1017,6 +1017,69 @@ items:
       - https://claude.com/changelog/install-claude-artifacts-as-apps
       - https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available
       - https://claude.com/changelog/dispatch-is-now-retired
+    proposed_at: 2026-12-30
+    expires: 2027-01-24
+    status: approved
+  - id: agents-trend-2026-12
+    category: agents
+    title: "2026년 12월 소비자용 AI 에이전트: 한꺼번에 열린 한국 시장과 로그인·전화 차단"
+    why: "12월에 ChatGPT 닷츠의 Plus 확대(12-02), Meta 뮤즈 한국 출시(12-10), Claude Duet 정식 출시(12-10), Gemini 에이전트 한국 출시(12-14), 네이버 버드 출시(12-16)가 이어졌습니다. 모두 각 회사 공식 발표로 확인했습니다."
+    angle: "서비스별로 맡길 수 있는 일, 요금, 한국 제약, 승인 방식을 한 표로 비교하고 공통 흐름(먼저 제안하는 비서, 결제 전 승인, 에이전트와 기업의 연결 규격)을 짚습니다. 네이버·쿠팡 등의 외부 에이전트 차단과 개인정보위 안내서는 원문을 찾아 확인하고, 보도로만 확인되면 그렇게 표시합니다. 이용자 수는 조사 기관별로 나눠 적습니다."
+    sources:
+      - https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/
+      - https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/
+      - https://blog.google/intl/ko-kr/company-news/technology/new-gemini-agent-kr/
+      - https://navercorp.com/media/pressReleasesDetail?seq=10035002
+      - https://claude.com/changelog/claude-duet-out-of-research-preview
+      - https://sierra.ai/blog/pickle-joins-poppy
+    proposed_at: 2026-12-30
+    priority: high
+    expires: 2027-01-24
+    status: approved
+  - id: pickle
+    category: agents
+    title: "피클: 전화와 예약을 대신하는 AI 에이전트, 맡기기 전에 볼 권한과 제약"
+    why: "2026년 10월 베타로 나온 피클(Pickle)은 피클 CEO가 함께 쓴 2026-12-15 글 기준 일간 이용자가 120만 명을 넘었고, 식당·병원 예약, 주문, 전화를 대신합니다."
+    angle: "한국에서 실제로 되는 일과 막힌 일을 나누고, 계정 연결과 결제 승인, 저장 정보를 앞부분에 다룹니다. 이용자 수는 회사 주장임을 표시합니다. 공식 사이트 본문은 읽히지 않았으므로 앱스토어 설명과 공식 약관을 먼저 확인하고, 공식 자료가 부족하면 쓰지 않습니다."
+    sources:
+      - https://pickle.com/
+      - https://apps.apple.com/kr/app/%ED%94%BC%ED%81%B4-%EB%82%98%EB%A7%8C%EC%9D%98-ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/id6795790129
+      - https://pickle.com/privacy-policy
+      - https://pickle.com/terms-of-service
+      - https://sierra.ai/blog/pickle-joins-poppy
+    proposed_at: 2026-12-30
+    priority: high
+    expires: 2027-01-24
+    status: approved
+  - id: chatgpt-dots
+    category: agents
+    title: "ChatGPT 닷츠: Plus 요금제로 넓어진 상시 비서, 지갑 결제는 미국만"
+    why: "OpenAI가 2026-12-02 닷츠(dots)를 Plus 요금제까지 전 세계로 넓혔습니다. 공식 발표 기준 청구서와 환불 확인, 일정 조율, 아침 브리핑을 먼저 제안하고, ChatGPT Wallet 결제는 미국 Plus·Pro만 가능합니다."
+    angle: "Skydive(화면을 보고 지금 조작)와 닷츠(맡겨 두면 계속 챙김)의 역할 차이를 짚고, Claude Duet과 승인 규칙을 비교합니다."
+    sources:
+      - https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/
+      - https://openai.com/products/release-notes/
+    proposed_at: 2026-12-30
+    expires: 2027-01-24
+    status: approved
+  - id: meta-muse-korea
+    category: agents
+    title: "Meta 뮤즈 한국 출시: 기본 무료, 국내 쇼핑·예약 서비스와 연결"
+    why: "Meta가 2026-12-10 개인용 에이전트 뮤즈(Muse)를 한국에 출시했습니다. 공식 발표 기준 기본 기능은 무료이고 11번가, 마이리얼트립, 무신사, 쏘카, 요기요 등과 연결됩니다."
+    angle: "국내 제휴로 실제 가능한 일, 별도 보안 에이전트가 권한을 검사하는 구조, 인스타그램 연결 범위를 정리합니다. 유료 요금은 발표에 없으므로 따로 확인합니다."
+    sources:
+      - https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/
+      - https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/
+    proposed_at: 2026-12-30
+    expires: 2027-01-24
+    status: approved
+  - id: naver-bird
+    category: agents
+    title: "네이버 버드: 네이버 안에서 예약과 결제까지, 19세 이상 초대제"
+    why: "네이버가 2026-12-16 개인용 에이전트 버드(Bird)를 출시했습니다. 보도자료 기준 쇼핑, 예약, 지도, 캘린더, 메일을 연결하고, 본인 확인을 마친 19세 이상 회원부터 초대로 넓힙니다."
+    angle: "자사 서비스 안에서 움직이는 에이전트와 외부 사이트를 조작하는 에이전트의 차이를 설명합니다. 최대 8배 빠르다는 수치는 네이버 측정임을 표시합니다."
+    sources:
+      - https://navercorp.com/media/pressReleasesDetail?seq=10035002
     proposed_at: 2026-12-30
     expires: 2027-01-24
     status: approved

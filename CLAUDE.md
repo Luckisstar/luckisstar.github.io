@@ -12,7 +12,7 @@
 - 주제 대기열은 `editorial/backlog.yml` 하나로 관리합니다. 형식과 상태 규칙은 파일 상단 주석을 따릅니다.
 - 주제 수집 절차: `editorial/prompts/collect-topics.md`
 - 글 작성 절차: `editorial/prompts/write-post.md`
-- 카테고리별 글 뼈대: `editorial/templates/{llm,papers,tech,opensource}.md`
+- 카테고리별 글 뼈대: `editorial/templates/{llm,agents,papers,tech,opensource}.md`
 - 검증: `python3 scripts/validate_posts.py` (오류가 있으면 종료 코드 1). PR마다 GitHub Actions에서도 실행됩니다.
 - 자동 병합: `post/*`, `topics/*` 브랜치의 PR은 검증이 통과하면 `.github/workflows/auto-merge.yml`이 main에 병합하고 Pages 빌드를 요청합니다. 사람 검토 없이 게시되므로 사실성 규칙을 더 엄격히 지킵니다. 게시를 막으려면 검증 전에 PR을 draft로 바꾸거나 닫습니다. 게시 후 고칠 점은 main에 수정 커밋으로 반영합니다.
 
@@ -21,15 +21,18 @@
 | slug | 이름 | 제목 접두어 | 폴더 | 목록 페이지 |
 |---|---|---|---|---|
 | llm | LLM 소식 | `[LLM 소식]` | `_posts/llm/` | `/llm.html` |
+| agents | AI 에이전트 소식 | `[AI 에이전트]` | `_posts/agents/` | `/agents.html` |
 | papers | 논문 소개 | `[논문 소개]` | `_posts/papers/` | `/papers.html` |
 | tech | 기술 소개 | `[기술 소개]` | `_posts/tech/` | `/tech.html` |
 | opensource | 오픈소스 소개 | `[오픈소스 소개]` | `_posts/opensource/` | `/opensource.html` |
 
-**LLM 소식과 기술 소개의 구분:** LLM 회사가 발표한 새 모델, 가격 변경, 앱·API 새 기능은 회사와 관계없이 `llm`에 씁니다(Gemini, Claude, ChatGPT 우선). 모델뿐 아니라 Claude 데스크탑 앱, Claude Duet, OpenAI Skydive 같은 앱과 에이전트 제품 소식도 포함합니다. 개념 해설, 표준, 개발 플랫폼, 보안 이슈는 `tech`, 저장소로 공개된 도구는 `opensource`입니다.
+**소식 섹션과 기술 소개의 구분:** LLM 회사가 발표한 새 모델, 가격 변경, 앱·API 새 기능은 회사와 관계없이 `llm`에 씁니다(Gemini, Claude, ChatGPT 우선). ChatGPT 음성이나 Claude 데스크탑 앱처럼 대화 앱의 일반 기능도 여기에 씁니다. **일반 사용자가 자기 일을 맡기는 소비자용 에이전트**는 `agents`에 씁니다. 피클, ChatGPT 닷츠(dots), Claude Duet, OpenAI Skydive 같은 서비스가 예이며, LLM을 직접 만들지 않는 회사와 국내 서비스도 포함합니다. 개념 해설, 표준, 개발 플랫폼, 보안 이슈는 `tech`, 저장소로 공개된 도구는 `opensource`입니다.
 
 - LLM 소식 제목: `[LLM 소식] 제품 이름: 달라진 점과 조건`. 조건은 가격, 요금제, 지역, 베타 여부 중 독자에게 가장 중요한 것입니다. 회사 자체 측정 수치는 "~라는"처럼 주장임이 드러나게 쓰고, "역대급", "충격", "완벽 정리" 같은 말은 쓰지 않습니다.
-- 이 블로그의 글은 Anthropic의 Claude가 씁니다. LLM 소식에서 Claude와 경쟁 제품을 비교하면 그 사실을 본문에 밝힙니다.
-- 2026-12-30에 `tech`에서 옮긴 글 18편은 `permalink`로 옛 주소(`/tech/…`)를 유지합니다. 이 값을 지우면 외부 링크가 끊깁니다. 새 글에는 `permalink`를 쓰지 않습니다.
+- AI 에이전트 소식은 개별 서비스 소식과 **서비스 트렌드**(여러 서비스의 공통 변화, 이용 행태, 차단과 제휴, 규제)를 함께 다룹니다. 제목은 `[AI 에이전트] 서비스 이름: 맡길 수 있는 일과 조건`, 트렌드 글은 `[AI 에이전트] 흐름 한 구절: 근거가 되는 사실`로 씁니다. 한국에서 되는 일과 안 되는 일, 요금, 권한과 승인 방식을 반드시 확인합니다.
+- 이용자 수와 순위는 조사 기관, 기준일, 추정 여부를 밝히고, 서로 다른 기관의 수치를 한 표에서 비교하지 않습니다. 언론 보도로만 확인한 사실은 보도임을 밝힙니다.
+- 이 블로그의 글은 Anthropic의 Claude가 씁니다. LLM 소식과 AI 에이전트 소식에서 Claude와 경쟁 제품을 비교하면 그 사실을 본문에 밝힙니다.
+- 2026-12-30에 `tech`에서 옮긴 글 18편(`llm` 17편, `agents` 1편)은 `permalink`로 옛 주소(`/tech/…`)를 유지합니다. 이 값을 지우면 외부 링크가 끊깁니다. 새 글에는 `permalink`를 쓰지 않습니다.
 
 새 카테고리는 `_data/categories.yml`, 목록 페이지(`<slug>.md`), `index.md`, `about.md`, 이 표, 검증 스크립트의 `CATEGORIES`를 함께 고쳐야 합니다.
 

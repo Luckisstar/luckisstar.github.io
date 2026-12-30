@@ -16,11 +16,14 @@ KST = dt.timezone(dt.timedelta(hours=9))
 
 CATEGORIES = {
     "llm": ("LLM 소식", ["한눈에 보기", "이전과 달라진 점", "써 보는 법", "가격과 제한", "확인되지 않은 것", "인사이트", "참고 링크"]),
+    "agents": ("AI 에이전트 소식", ["한눈에 보기", "비슷한 서비스와 비교", "권한과 안전", "확인되지 않은 것", "인사이트", "참고 링크"]),
     "papers": ("논문 소개", ["한 줄 요약", "왜 이 연구가 필요한가", "제안 방법", "주요 결과", "한계", "인사이트", "참고 링크"]),
     "tech": ("기술 소개", ["한 줄 요약", "배경", "핵심 내용", "한계와 논란", "인사이트", "참고 링크"]),
     "opensource": ("오픈소스 소개", ["한 줄 요약", "어떤 문제를 푸나", "동작 원리", "설치와 시작", "실전 예제",
                                 "비슷한 도구와 비교", "장점과 한계", "인사이트", "참고 링크"]),
 }
+# 제목 접두어가 카테고리 이름과 다른 경우
+TITLE_PREFIX = {"agents": "AI 에이전트"}
 PLACEHOLDERS = ["YYYY-MM-DD", "YYYY년", "owner/repo", "](https://)", "arxiv.org/abs/)", "XXXX.XXXXX", "N개", "vX.Y.Z"]
 FOOTER_RE = re.compile(r'^\[← (.+) 목록\]\(\{\{ "/([a-z]+)\.html" \| relative_url \}\}\) · \[Home\]\(\{\{ "/" \| relative_url \}\}\)$')
 ALLOWED_LIQUID = re.compile(r'\{\{ "/[a-z]*(\.html)?" \| relative_url \}\}')
@@ -67,7 +70,7 @@ def check(path):
 
     fm, body = parse_front_matter(text)
     # 기술 소개에서 옮겨 온 글은 옛 주소(/tech/...)와 옛 글 뼈대를 유지한다
-    if folder == "llm" and fm and fm.get("permalink", "").startswith("/tech/"):
+    if folder in ("llm", "agents") and fm and fm.get("permalink", "").startswith("/tech/"):
         required = CATEGORIES["tech"][1]
     if fm is None:
         return ["front matter(---) 없음"], warnings
@@ -79,8 +82,9 @@ def check(path):
     if fm.get("categories") and fm["categories"] != f"[{folder}]":
         errors.append(f"categories는 [{folder}] 여야 함 (현재 {fm['categories']})")
     title = fm.get("title", "")
-    if title and not title.startswith(f"[{cat_name}] "):
-        errors.append(f"title은 '[{cat_name}] '로 시작해야 함")
+    prefix = TITLE_PREFIX.get(folder, cat_name)
+    if title and not title.startswith(f"[{prefix}] "):
+        errors.append(f"title은 '[{prefix}] '로 시작해야 함")
 
     when, has_time = parse_date(fm.get("date"))
     if fm.get("date") and not when:

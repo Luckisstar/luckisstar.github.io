@@ -11,7 +11,8 @@ permalink: /about.html
 
 ## 무엇을 다루나
 
-- [🤖 LLM 소식]({{ "/llm.html" | relative_url }}): Gemini, Claude, ChatGPT 등의 새 모델, 앱과 에이전트 제품의 새 기능, 쓸 수 있는 조건
+- [🤖 LLM 소식]({{ "/llm.html" | relative_url }}): Gemini, Claude, ChatGPT 등의 새 모델, 앱과 API의 새 기능, 쓸 수 있는 조건
+- [🙋 AI 에이전트 소식]({{ "/agents.html" | relative_url }}): 일을 대신해 주는 소비자용 AI 서비스와 트렌드
 - [📄 논문 소개]({{ "/papers.html" | relative_url }}): 논문이 푸는 문제, 방법, 주요 수치와 한계
 - [🛠 기술 소개]({{ "/tech.html" | relative_url }}): 개념 해설, 표준, 개발 플랫폼, 보안 이슈
 - [📦 오픈소스 소개]({{ "/opensource.html" | relative_url }}): 동작 원리, 설치 방법, 비슷한 도구와의 비교
