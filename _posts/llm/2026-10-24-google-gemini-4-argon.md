@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] Gemini 4 Argon: 1M 토큰을 한 번에 출력하는 장기 실행형 프런티어 모델"
+title: "[LLM 소식] Gemini 4 Argon: 1M 토큰을 한 번에 출력하는 장기 실행형 프런티어 모델"
 description: "Google Gemini 4 Argon의 단계적 공개 과정, 1M 통합 컨텍스트와 long decode 동작 방식, 사이버 방어용 Fairwind 프로그램, 로보틱스 활용 사례, API 가격과 이전 시 주의점을 공식 문서 기준으로 정리했습니다."
 date: 2026-10-24 00:59:00 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/10/24/google-gemini-4-argon.html
 ---
 
-# [기술 소개] Gemini 4 Argon: 1M 토큰을 한 번에 출력하는 장기 실행형 프런티어 모델
+# [LLM 소식] Gemini 4 Argon: 1M 토큰을 한 번에 출력하는 장기 실행형 프런티어 모델
 
 - **발표:** Google(Google DeepMind), 2026년 9월 30일 제한 공개 발표, 2026년 10월 13일 일반 공개
 - **원문:** [9월 30일 발표](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/) · [10월 13일 일반 공개](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/) · [로보틱스 활용(Google Developers Blog)](https://developers.googleblog.com/gemini-4-argon-for-robotics/) · [모델 문서](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon) · [모델 카드(PDF)](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Argon-Model-Card.pdf)
@@ -215,4 +216,4 @@ Google이 발표한 수치를 측정 주체와 함께 정리했습니다. 경쟁
 - [Gemini 4 Argon 평가 방법론 (Google DeepMind)](https://deepmind.google/models/evals-methodology/gemini-4-argon)
 - [Fairwind Program (Google DeepMind)](https://deepmind.google/fairwind-program/)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})

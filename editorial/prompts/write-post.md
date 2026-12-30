@@ -1,12 +1,12 @@
 # 글 작성 절차 (매일 자동 실행, 기본 주 3건)
 
-목표: `editorial/backlog.yml`의 승인된 주제 하나를 골라, 1차 자료를 조사하고, `CLAUDE.md` 기준에 맞는 깊이 있는 한국어 글을 써서 PR로 올린다.
+목표: 새 LLM 발표 또는 `editorial/backlog.yml`의 승인된 주제 하나를 골라, 1차 자료를 조사하고, `CLAUDE.md` 기준에 맞는 깊이 있는 한국어 글을 써서 PR로 올린다.
 PR의 검증(GitHub Actions)이 통과하면 `auto-merge.yml` 워크플로가 자동으로 병합해 게시한다. 사람 검토가 없으므로 사실성 규칙을 더 엄격히 지킨다. **에이전트는 main에 직접 푸시하거나 PR을 직접 병합하지 않는다**(병합은 워크플로가 한다).
 
 ## 0. 준비
 
 1. `CLAUDE.md` 전체를 읽는다. 문체, 사실성 규칙, 인사이트 기준이 이 작업의 품질 기준이다.
-2. 같은 카테고리의 기존 글 하나를 끝까지 읽고 깊이와 형식을 맞춘다. 예: 오픈소스는 `_posts/opensource/*-d2.md`, 논문은 `_posts/papers/*-livemace.md`, 기술은 `_posts/tech/*-reflection-beam.md`
+2. 같은 카테고리의 기존 글 하나를 끝까지 읽고 깊이와 형식을 맞춘다. 예: 오픈소스는 `_posts/opensource/*-d2.md`, 논문은 `_posts/papers/*-livemace.md`, 기술은 `_posts/tech/*-prompt-caching.md`, LLM 소식은 `_posts/llm/*-claude-opus-5-6-sonnet-5-6.md`(깊이만 참고하고 섹션은 `editorial/templates/llm.md`를 따른다)
 3. 현재 시각(한국 시간): `TZ=Asia/Seoul date '+%Y-%m-%d %H:%M:%S +0900'` → 글의 date와 파일 이름 날짜로 쓴다.
 
 ## 1. 주제 고르기
@@ -20,6 +20,27 @@ grep -c '^    status: approved' editorial/backlog.yml    # 대기 항목 수
 
 - 화·목·토요일: 대기 항목이 있으면 쓴다.
 - 그 밖의 요일: 대기 항목이 **3개를 넘을 때만** 쓴다. 3개 이하면(일주일 수집분) 아무것도 바꾸지 않고, 알림도 보내지 않고 종료한다.
+
+### 1-1. LLM 소식을 먼저 확인한다
+
+글을 쓰는 날이면 대기열보다 LLM 소식을 먼저 본다. **이번 주(월~일, 한국 시간)에 날짜가 있는 `_posts/llm/` 글이 이미 2편이면** 이 단계를 건너뛰고, 1-2에서도 `llm` 항목을 제외한다.
+
+1. `expires`가 지난 `approved` 항목은 `status: rejected`, `note: 기한 지남`으로 바꾼다(글 PR에 포함).
+2. 공식 출처에서 최근 14일 안의 발표를 확인한다. curl이 막히면 WebFetch로 읽는다. Gemini, Claude, ChatGPT를 먼저 보고, 다른 회사의 주요 모델 출시도 찾는다.
+   - Claude: https://www.anthropic.com/news , https://claude.com/changelog , https://platform.claude.com/docs/en/release-notes/overview
+   - ChatGPT와 OpenAI API: https://openai.com/products/release-notes/
+   - Gemini: https://gemini.google/release-notes/ , https://blog.google/innovation-and-ai/models-and-research/gemini-models/ , https://ai.google.dev/gemini-api/docs/changelog (오래된 저장본이 나올 수 있으니 마지막 항목의 날짜를 확인)
+3. 아래 중 하나에 해당하는 발표만 후보로 삼는다. 이미 글이나 대기열에 있는 발표(`rejected` 포함)는 제외한다.
+   - 새 모델이 나왔다.
+   - 가격, 한도, 호환성이 바뀌어 사용자가 설정이나 코드를 고쳐야 한다.
+   - 전에는 못 하던 일을 할 수 있게 됐다.
+   - 관리자용 API의 작은 변경, 투자와 정책 소식, 루머는 쓰지 않는다.
+4. 새로 찾은 후보와 대기열의 `expires`가 있는 `llm` 항목 가운데 하나를 고른다. `priority: high`가 있으면 먼저, 없으면 한국 독자가 지금 쓸 수 있고 영향이 큰 발표를 고른다.
+5. 새로 찾은 발표를 골랐으면 `editorial/backlog.yml` 끝에 `category: llm` 항목을 추가한다(`proposed_at`은 오늘, `expires`는 발표일 + 14일). 글을 완성하면 다른 글처럼 `published`로 바꾼다. 원문을 읽지 못한 발표는 고르지 않는다.
+
+고를 LLM 소식이 없으면 1-2로 간다.
+
+### 1-2. 대기열에서 고른다
 
 `editorial/backlog.yml`에서 `status: approved` 항목 중 하나를 고른다.
 
@@ -36,6 +57,7 @@ backlog 항목의 sources에서 시작해 공식 자료를 최대한 깊이 읽�
 
 - **오픈소스**: README 전체, 공식 문서의 시작하기·개념·설정·FAQ, 최근 릴리스 노트(`gh release list`, `gh api repos/OWNER/REPO/releases/latest`), 저장소 메타데이터(`gh api repos/OWNER/REPO` → 스타 수, 라이선스, 언어, archived 여부, 마지막 push), LICENSE 파일 원문, 최근 커밋 활동, 이슈 트래커의 반복 문제. 가능하면 저장소를 얕게 clone해 디렉터리 구조와 핵심 코드를 확인한다.
 - **논문**: arXiv 초록과 본문(HTML 버전 https://arxiv.org/html/<id> 또는 PDF)을 끝까지 읽는다. 표와 그림의 수치를 정확히 옮긴다. 코드 저장소가 있으면 README 확인.
+- **LLM 소식**: 공식 발표문, 릴리스 노트, 모델 문서, 가격 문서, 도움말. 요금제별·지역별 제공 범위(한국 포함)와 정식·베타·프리뷰 여부를 반드시 확인하고, 확인하지 못했으면 그렇게 적는다. 성능 수치는 누가 측정했는지 구분한다.
 - **기술**: 공식 발표문, 기술 보고서, 모델 카드, 가격/문서 페이지. 성능 수치는 누가 측정했는지 구분한다.
 
 조사 중 다음을 발견하면 반드시 글 앞부분에 표시한다: 유지보수 중단/보관, 비오픈소스 라이선스, 보안 사고, 유료 전환, 큰 호환성 변경.
@@ -48,17 +70,18 @@ backlog 항목의 sources에서 시작해 공식 자료를 최대한 깊이 읽�
 
 1. `editorial/templates/<category>.md`를 복사해 `_posts/<category>/YYYY-MM-DD-<id>.md`를 만든다.
 2. 템플릿의 모든 섹션을 채운다. 안내 문구와 자리표시자는 모두 지운다.
-3. 분량 기준: 기존 같은 카테고리 글과 비슷한 깊이. 오픈소스는 실전 예제 3~5개와 비교표, 논문은 주요 결과 3~5개, 기술은 핵심 포인트 4개 이상.
+3. 분량 기준: 기존 같은 카테고리 글과 비슷한 깊이. 오픈소스는 실전 예제 3~5개와 비교표, 논문은 주요 결과 3~5개, 기술은 핵심 포인트 4개 이상. LLM 소식은 모델 글이면 성능 비교와 옮길 때 고칠 것을 포함해 깊게, 기능 글이면 써 보는 법과 제한을 중심으로 짧게 쓴다.
 4. **인사이트** 섹션은 요약의 반복이 아니라 독자가 다른 곳에서 얻기 어려운 해석이어야 한다. `CLAUDE.md`의 인사이트 기준 중 2가지 이상을 구체적으로 다룬다. 블로그에 관련 글이 있으면 `{{ "/경로.html" | relative_url }}` 형식이 아닌 일반 상대 경로 링크(예: `[D2 소개](/opensource/2026/10/20/d2.html)`)로 연결한다.
 5. 인사이트 섹션 끝에 `<!-- EDITOR_NOTE: ... -->` 주석을 남긴다.
 6. 코드 예제는 공식 문서 기반으로 쓰고, 실행 가능한 환경이면 실제로 실행해 본다. 실행하지 못한 예제가 있으면 글 안에 밝힌다.
 7. 본문에 `{{`나 `{%`가 들어가면 `{% raw %}`로 감싼다.
-8. `editorial/backlog.yml`의 해당 항목을 `status: published`로 바꾸고 `post: _posts/<category>/YYYY-MM-DD-<id>.md`를 추가한다.
+8. LLM 소식이 기존 글에서 다룬 모델이나 기능의 후속이면, 기존 글의 메타 정보 맨 위에 `- **후속 글:** [새 글 제목](/llm/YYYY/MM/DD/<id>.html)` 줄을 추가한다(같은 PR에 포함).
+9. `editorial/backlog.yml`의 해당 항목을 `status: published`로 바꾸고 `post: _posts/<category>/YYYY-MM-DD-<id>.md`를 추가한다.
 
 ## 4. 검증
 
 1. `python3 scripts/validate_posts.py _posts/<category>/YYYY-MM-DD-<id>.md` → 오류 0개가 될 때까지 고친다. WARN도 가능하면 해결한다.
-2. 글의 모든 외부 링크를 확인한다: `curl -sIL -o /dev/null -w '%{http_code}' URL` (200이 아니면 고치거나 제거).
+2. 글의 모든 외부 링크를 확인한다: `curl -sIL -o /dev/null -w '%{http_code}' URL` (200이 아니면 고치거나 제거). 네트워크 정책으로 curl이 막히는 사이트(openai.com, blog.google 등)는 WebFetch로 열리는지 확인한다.
 3. 사실 대조: 글에 나온 모든 수치, 날짜, 버전, 라이선스, 명령어를 조사 메모와 다시 대조한다. 출처를 찾을 수 없는 문장은 삭제하거나 “확인되지 않음”으로 표시한다.
 4. 마지막으로 처음부터 끝까지 다시 읽으며 어색한 번역투, 반복, 과장 표현을 고친다.
 

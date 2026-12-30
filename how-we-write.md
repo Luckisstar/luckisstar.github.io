@@ -11,7 +11,7 @@ permalink: /how-we-write.html
 
 ## 제작 과정
 
-1. **주제 수집:** AI가 논문, 공식 발표, 오픈소스 저장소에서 후보를 찾아 [주제 목록](https://github.com/Luckisstar/luckisstar.github.io/blob/main/editorial/backlog.yml)에 올립니다. 운영자는 원하지 않는 주제를 뺄 수 있습니다.
+1. **주제 수집:** AI가 논문, 공식 발표, 오픈소스 저장소에서 후보를 찾아 [주제 목록](https://github.com/Luckisstar/luckisstar.github.io/blob/main/editorial/backlog.yml)에 올립니다. 운영자는 원하지 않는 주제를 뺄 수 있습니다. LLM의 새 모델과 기능은 글을 쓰는 날마다 공식 발표를 확인해 먼저 다룹니다.
 2. **자료 조사:** 논문 원문, 공식 문서, 릴리스 노트, 저장소 정보 같은 1차 출처를 읽습니다. 핵심 원문을 읽을 수 없으면 그 주제는 쓰지 않는 것이 규칙입니다.
 3. **작성:** [공개된 편집 기준](https://github.com/Luckisstar/luckisstar.github.io/blob/main/CLAUDE.md)에 맞춰 요약, 한계, 해석을 씁니다.
 4. **점검:** AI가 수치, 날짜, 링크를 출처와 다시 대조하고, 검증 스크립트가 글의 형식을 검사합니다.

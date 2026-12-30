@@ -9,6 +9,7 @@ title: Home
 
 ## 카테고리
 
+- [🤖 LLM 소식]({{ "/llm.html" | relative_url }}) ({{ site.categories.llm | size }})
 - [📄 논문 소개]({{ "/papers.html" | relative_url }}) ({{ site.categories.papers | size }})
 - [🛠 기술 소개]({{ "/tech.html" | relative_url }}) ({{ site.categories.tech | size }})
 - [📦 오픈소스 소개]({{ "/opensource.html" | relative_url }}) ({{ site.categories.opensource | size }})

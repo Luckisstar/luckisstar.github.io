@@ -1,4 +1,7 @@
 # 좌측 사이드바에 표시할 카테고리(폴더) 목록
+- slug: llm
+  name: LLM 소식
+  icon: 🤖
 - slug: papers
   name: 논문 소개
   icon: 📄

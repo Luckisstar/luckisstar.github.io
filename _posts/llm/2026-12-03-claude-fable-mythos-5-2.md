@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] Claude Fable 5.2와 Mythos 5.2: 같은 모델을 안전장치 유무로 나눠 배포하는 방식"
+title: "[LLM 소식] Claude Fable 5.2와 Mythos 5.2: 같은 모델을 안전장치 유무로 나눠 배포하는 방식"
 description: "같은 기반 모델을 사이버·생물 분류기 유무로 나눈 Fable 5.2와 Mythos 5.2의 구조, 차단 시 Opus 4.8·Opus 5로 넘기는 대체(fallback) API, 30일 보관 의무와 깨지는 API 변경을 정리하고, 대체 모델이 프롬프트 주입의 약한 고리가 된다는 시스템 카드 수치를 짚었습니다."
 date: 2026-12-03 07:05:00 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/12/03/claude-fable-mythos-5-2.html
 ---
 
-# [기술 소개] Claude Fable 5.2와 Mythos 5.2: 같은 모델을 안전장치 유무로 나눠 배포하는 방식
+# [LLM 소식] Claude Fable 5.2와 Mythos 5.2: 같은 모델을 안전장치 유무로 나눠 배포하는 방식
 
 - **발표:** Anthropic, 2026년 11월 9일 (11월 11일 수학 형식화 부분 문장 수정)
 - **원문:** [공식 발표](https://www.anthropic.com/claude-fable-and-mythos-5-2) · [시스템 카드(PDF, 264쪽)](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card) · [모델 문서](https://platform.claude.com/docs/en/models/fable-5-2/overview) · [What's new](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2)
@@ -220,4 +221,4 @@ def classify(resp) -> str:
 - [Effort 문서](https://platform.claude.com/docs/en/build-with-claude/effort)
 - [API 데이터 보관 문서](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})

@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] Inkling 2 Mini: 중간 레이어를 세 번 도는 '루프 트랜스포머' MoE, 노트북에서 돌리는 26B 코딩 모델"
+title: "[LLM 소식] Inkling 2 Mini: 중간 레이어를 세 번 도는 '루프 트랜스포머' MoE, 노트북에서 돌리는 26B 코딩 모델"
 description: "Thinking Machines Lab의 오픈웨이트 모델 Inkling 2 Mini의 루프 구조와 메시지 게이트, 전문가 2/3 가지치기 후 증류 복구, NVFP4 네이티브 배포, 자체 벤치마크 읽는 법, Ollama·vLLM 실행 조건, 루프가 CoT 모니터링에 주는 영향을 공식 자료로 정리했습니다."
 date: 2026-12-10 07:04:31 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/12/10/inkling-2-mini.html
 ---
 
-# [기술 소개] Inkling 2 Mini: 중간 레이어를 세 번 도는 '루프 트랜스포머' MoE, 노트북에서 돌리는 26B 코딩 모델
+# [LLM 소식] Inkling 2 Mini: 중간 레이어를 세 번 도는 '루프 트랜스포머' MoE, 노트북에서 돌리는 26B 코딩 모델
 
 - **발표:** Thinking Machines Lab, 2026년 11월 20일 (공식 발표문과 모델 카드의 출시일)
 - **원문:** [공식 발표](https://thinkingmachines.ai/news/inkling-2-mini/) · [모델 카드](https://thinkingmachines.ai/model-card/inkling-2-mini/) · [Hugging Face 저장소](https://huggingface.co/thinkingmachines/Inkling-2-Mini) · [가변 루프 연구용 모델 카드](https://thinkingmachines.ai/model-card/tml-d24-varloop-research/) · [Model Acceptable Use Policy](https://thinkingmachines.ai/model-acceptable-use-policy/)
@@ -209,4 +210,4 @@ outputs = model.generate(**inputs, max_new_tokens=1024)
 - [Ollama: inkling-2-mini](https://ollama.com/library/inkling-2-mini)
 - [GGUF: ggml-org/Inkling-2-Mini-GGUF](https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})

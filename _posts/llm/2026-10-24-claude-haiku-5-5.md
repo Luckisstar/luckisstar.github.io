@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] Claude Haiku 5.5: 서브에이전트용 소형 모델과 캐시 가격이 바꾸는 에이전트 비용"
+title: "[LLM 소식] Claude Haiku 5.5: 서브에이전트용 소형 모델과 캐시 가격이 바꾸는 에이전트 비용"
 description: "Claude Haiku 5.5의 가격 구조(100K 토큰 경계), 벤치마크 측정 조건, 4.5에서 옮길 때 깨지는 설정, 같은 날 내린 Sonnet 5.5 캐시 읽기 가격을 정리하고 GPT-6 Luna·Gemini Flash와 비교해 오케스트레이터-서브에이전트 비용을 계산했습니다."
 date: 2026-10-24 00:44:00 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/10/24/claude-haiku-5-5.html
 ---
 
-# [기술 소개] Claude Haiku 5.5: 서브에이전트용 소형 모델과 캐시 가격이 바꾸는 에이전트 비용
+# [LLM 소식] Claude Haiku 5.5: 서브에이전트용 소형 모델과 캐시 가격이 바꾸는 에이전트 비용
 
 - **발표:** Anthropic, 2026년 10월 7일
 - **원문:** [공식 발표](https://www.anthropic.com/news/claude-haiku-5-5) · [모델 문서](https://platform.claude.com/docs/en/models/haiku-5-5/overview) · [가격 문서](https://platform.claude.com/docs/en/about-claude/pricing) · [시스템 카드(PDF)](https://www.anthropic.com/document/claude-haiku-5-5-system-card)
@@ -202,4 +203,4 @@ A와 A'는 정확히 10배 차이입니다. 토크나이저 때문에 Haiku 5.5�
 - [GPT-6 Luna 모델 문서 (OpenAI)](https://developers.openai.com/api/docs/models/gpt-6-luna)
 - [Gemini API 가격 (Google)](https://ai.google.dev/gemini-api/docs/pricing)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})

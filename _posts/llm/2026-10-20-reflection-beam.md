@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] '미국판 DeepSeek' Reflection AI의 오픈 모델 Beam"
+title: "[LLM 소식] '미국판 DeepSeek' Reflection AI의 오픈 모델 Beam"
 description: "Reflection AI가 공개한 미국산 오픈 모델 Beam의 성능, 대규모 강화학습 방식, 중국 오픈 모델과의 비교와 의미를 한국어로 정리했습니다."
 date: 2026-10-20
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/10/20/reflection-beam.html
 ---
 
-# [기술 소개] '미국판 DeepSeek' Reflection AI의 오픈 모델 Beam
+# [LLM 소식] '미국판 DeepSeek' Reflection AI의 오픈 모델 Beam
 
 > 원문: [The American DeepSeek Is Here, and It Just Beat Opus 5 on a Viral Test](https://medium.com/the-ai-studio/the-american-deepseek-is-here-and-it-just-beat-opus-5-on-a-viral-test-3588a89eb350) (Pranit Naik, Medium · The AI Studio)
 > 이 글은 원문을 한국어로 요약·정리한 것입니다. 수치는 대부분 Reflection AI가 직접 발표한 값입니다.
@@ -164,4 +165,4 @@ Beam이 실제 비용이나 속도, 그리고 학습 방식이 정답인지까�
 
 원문은 이런 질문으로 끝납니다. **"모델이 더 적은 단어로 정답에 도달하도록 학습된다면, 토큰 단위로 요금을 받는 업계는 언제까지 지금 방식을 유지할 수 있을까?"**
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
