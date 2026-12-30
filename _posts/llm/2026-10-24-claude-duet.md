@@ -9,6 +9,7 @@ permalink: /tech/2026/10/24/claude-duet.html
 
 # [LLM 소식] Claude Duet: 백그라운드에서 일하고 행동 전에 묻는 '능동형 에이전트' 앱
 
+- **업데이트 (2026-12-30):** 2026년 12월 10일 연구 프리뷰가 끝나 **Pro·Max·Ultra·Team 요금제에서 대기자 명단 없이 쓸 수 있습니다**([공식 변경 기록](https://claude.com/changelog/claude-duet-out-of-research-preview)). [도움말](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) 기준 한국을 포함한 153개국이 대상이고, EEA·영국·스위스는 제외됩니다. 아래 본문은 10월 프리뷰 시점의 내용입니다.
 - **발표:** Anthropic, 2026년 10월 21일
 - **원문:** [공식 발표](https://claude.com/blog/claude-duet) · [제품 페이지와 대기자 명단](https://claude.com/product/claude-duet)
 - **상태 (2026-10-24 기준):** **연구 프리뷰(research preview)이며 대기자 명단(waitlist)으로만 열립니다.** 대상은 **미국의 Pro·Max 구독자**부터이고, 다른 지역의 공개 일정은 발표되지 않았습니다.

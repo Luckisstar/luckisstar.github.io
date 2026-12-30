@@ -903,7 +903,8 @@ items:
     sources:
       - https://openai.com/index/meet-skydive/
     proposed_at: 2026-12-21
-    expires: 2027-01-16
+    priority: high
+    expires: 2027-01-24
     status: approved
   - id: anthropic-rattle
     category: opensource
@@ -967,7 +968,7 @@ items:
       - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/
     proposed_at: 2026-12-30
     priority: high
-    expires: 2027-01-16
+    expires: 2027-01-24
     status: approved
   - id: gemini-agent
     category: llm
@@ -978,7 +979,7 @@ items:
       - https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/
       - https://gemini.google/release-notes/
     proposed_at: 2026-12-30
-    expires: 2027-01-16
+    expires: 2027-01-24
     status: approved
   - id: chatgpt-voice-live-1-2
     category: llm
@@ -989,5 +990,33 @@ items:
       - https://openai.com/products/release-notes/
       - https://developers.openai.com/api/docs/models/gpt-live-1.2
     proposed_at: 2026-12-30
-    expires: 2027-01-16
+    expires: 2027-01-24
+    status: approved
+  - id: claude-duet-ga
+    category: llm
+    title: "Claude Duet 정식 출시: 한국도 유료 요금제면 대기 없이 사용"
+    why: "Anthropic이 2026-12-10 Claude Duet의 연구 프리뷰를 끝냈습니다. 공식 변경 기록 기준 Pro, Max, Ultra, Team에서 대기자 명단 없이 쓸 수 있고(도움말 기준 한국 포함 153개국, EEA·영국·스위스 제외) Mac 앱이 추가됐으며, 2026-12-21에는 모델과 effort를 고를 수 있게 됐습니다. 블로그의 기존 Duet 글은 '미국 Pro·Max 대기자 명단' 상태로 남아 있습니다."
+    angle: "프리뷰 때와 달라진 점을 표로 정리하고, 한국에서 쓸 수 있는 조건(요금제, 결제 국가 기준)을 맨 앞에 적습니다. 예약 작업처럼 먼저 묻지 않고 실행하는 경우와 사용량 한도를 짚고, Gemini 에이전트와 비교합니다. 기존 Duet 글에는 후속 글 링크를 답니다."
+    sources:
+      - https://claude.com/changelog/claude-duet-out-of-research-preview
+      - https://claude.com/resources/articles/claude-duet-waitlist-lifted
+      - https://claude.com/changelog/choose-claude-duet-model-on-more-plans
+      - https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
+    proposed_at: 2026-12-30
+    priority: high
+    expires: 2027-01-24
+    status: approved
+  - id: claude-desktop-2026-12
+    category: llm
+    title: "Claude 데스크탑 앱 11~12월 새 기능: 받아쓰기, 아티팩트 앱 설치, SSH 세션"
+    why: "Claude 데스크탑 앱에 2026-11-24 아티팩트를 Mac·Windows 앱으로 설치하는 기능(베타), 2026-12-15 SSH 세션 정식 출시, 2026-12-17 quick write 받아쓰기(베타)가 추가됐고, 2026-12-11 Cowork의 Dispatch가 종료됐습니다(모두 공식 변경 기록 기준)."
+    angle: "작은 기능을 하나씩 나열하지 않고 '무엇을 바로 써 볼 만한가' 순서로 묶습니다. 기능마다 운영체제, 요금제, 베타 여부를 표로 정리하고, 종료된 기능과 대신 쓸 방법을 함께 다룹니다."
+    sources:
+      - https://claude.com/changelog?surface=desktop
+      - https://claude.com/changelog/dictate-with-quick-write
+      - https://claude.com/changelog/install-claude-artifacts-as-apps
+      - https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available
+      - https://claude.com/changelog/dispatch-is-now-retired
+    proposed_at: 2026-12-30
+    expires: 2027-01-24
     status: approved

@@ -25,7 +25,7 @@
 | tech | 기술 소개 | `[기술 소개]` | `_posts/tech/` | `/tech.html` |
 | opensource | 오픈소스 소개 | `[오픈소스 소개]` | `_posts/opensource/` | `/opensource.html` |
 
-**LLM 소식과 기술 소개의 구분:** LLM 회사가 발표한 새 모델, 가격 변경, 앱·API 새 기능은 회사와 관계없이 `llm`에 씁니다(Gemini, Claude, ChatGPT 우선). 개념 해설, 표준, 개발 플랫폼, 보안 이슈는 `tech`, 저장소로 공개된 도구는 `opensource`입니다.
+**LLM 소식과 기술 소개의 구분:** LLM 회사가 발표한 새 모델, 가격 변경, 앱·API 새 기능은 회사와 관계없이 `llm`에 씁니다(Gemini, Claude, ChatGPT 우선). 모델뿐 아니라 Claude 데스크탑 앱, Claude Duet, OpenAI Skydive 같은 앱과 에이전트 제품 소식도 포함합니다. 개념 해설, 표준, 개발 플랫폼, 보안 이슈는 `tech`, 저장소로 공개된 도구는 `opensource`입니다.
 
 - LLM 소식 제목: `[LLM 소식] 제품 이름: 달라진 점과 조건`. 조건은 가격, 요금제, 지역, 베타 여부 중 독자에게 가장 중요한 것입니다. 회사 자체 측정 수치는 "~라는"처럼 주장임이 드러나게 쓰고, "역대급", "충격", "완벽 정리" 같은 말은 쓰지 않습니다.
 - 이 블로그의 글은 Anthropic의 Claude가 씁니다. LLM 소식에서 Claude와 경쟁 제품을 비교하면 그 사실을 본문에 밝힙니다.

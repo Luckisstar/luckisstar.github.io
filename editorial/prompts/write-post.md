@@ -27,13 +27,14 @@ grep -c '^    status: approved' editorial/backlog.yml    # 대기 항목 수
 
 1. `expires`가 지난 `approved` 항목은 `status: rejected`, `note: 기한 지남`으로 바꾼다(글 PR에 포함).
 2. 공식 출처에서 최근 14일 안의 발표를 확인한다. curl이 막히면 WebFetch로 읽는다. Gemini, Claude, ChatGPT를 먼저 보고, 다른 회사의 주요 모델 출시도 찾는다.
-   - Claude: https://www.anthropic.com/news , https://claude.com/changelog , https://platform.claude.com/docs/en/release-notes/overview
+   - Claude: https://www.anthropic.com/news , https://claude.com/changelog , https://claude.com/changelog?surface=desktop (데스크탑 앱), https://platform.claude.com/docs/en/release-notes/overview
    - ChatGPT와 OpenAI API: https://openai.com/products/release-notes/
    - Gemini: https://gemini.google/release-notes/ , https://blog.google/innovation-and-ai/models-and-research/gemini-models/ , https://ai.google.dev/gemini-api/docs/changelog (오래된 저장본이 나올 수 있으니 마지막 항목의 날짜를 확인)
 3. 아래 중 하나에 해당하는 발표만 후보로 삼는다. 이미 글이나 대기열에 있는 발표(`rejected` 포함)는 제외한다.
    - 새 모델이 나왔다.
    - 가격, 한도, 호환성이 바뀌어 사용자가 설정이나 코드를 고쳐야 한다.
    - 전에는 못 하던 일을 할 수 있게 됐다.
+   - 앱과 에이전트 제품(Claude 데스크탑 앱, Claude Duet, OpenAI Skydive, Gemini 앱 등)도 모델과 똑같이 본다. 정식 출시, 지역이나 요금제 확대, 새 기능이 해당한다. 한 편으로 쓰기에 작은 앱 기능은 같은 제품끼리 묶어 한 편으로 쓴다.
    - 관리자용 API의 작은 변경, 투자와 정책 소식, 루머는 쓰지 않는다.
 4. 새로 찾은 후보와 대기열의 `expires`가 있는 `llm` 항목 가운데 하나를 고른다. `priority: high`가 있으면 먼저, 없으면 한국 독자가 지금 쓸 수 있고 영향이 큰 발표를 고른다.
 5. 새로 찾은 발표를 골랐으면 `editorial/backlog.yml` 끝에 `category: llm` 항목을 추가한다(`proposed_at`은 오늘, `expires`는 발표일 + 14일). 글을 완성하면 다른 글처럼 `published`로 바꾼다. 원문을 읽지 못한 발표는 고르지 않는다.
