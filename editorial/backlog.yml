@@ -650,7 +650,8 @@ items:
     sources:
       - https://arxiv.org/abs/2611.20455
     proposed_at: 2026-11-23
-    status: approved
+    status: published
+    post: _posts/papers/2026-12-31-embeddings-vs-grep.md
   - id: resolution-hypothesis
     category: papers
     title: "The Resolution Hypothesis: 에이전트 자기 개선이 멈추는 이유는 '더 나은 것을 못 알아봐서'다"
