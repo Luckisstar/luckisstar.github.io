@@ -905,7 +905,8 @@ items:
     proposed_at: 2026-12-21
     priority: high
     expires: 2027-01-24
-    status: approved
+    status: published
+    post: _posts/agents/2026-12-30-openai-skydive.md
   - id: anthropic-rattle
     category: opensource
     title: "Rattle: Anthropic이 공개한 '실행 바이트까지 검증하는' Rust 계열 의존 타입 언어"
@@ -1050,7 +1051,8 @@ items:
     proposed_at: 2026-12-30
     priority: high
     expires: 2027-01-24
-    status: approved
+    status: published
+    post: _posts/agents/2026-12-30-pickle.md
   - id: chatgpt-dots
     category: agents
     title: "ChatGPT 닷츠: Plus 요금제로 넓어진 상시 비서, 지갑 결제는 미국만"
@@ -1061,7 +1063,8 @@ items:
       - https://openai.com/products/release-notes/
     proposed_at: 2026-12-30
     expires: 2027-01-24
-    status: approved
+    status: published
+    post: _posts/agents/2026-12-30-chatgpt-dots.md
   - id: meta-muse-korea
     category: agents
     title: "Meta 뮤즈 한국 출시: 기본 무료, 국내 쇼핑·예약 서비스와 연결"
@@ -1072,7 +1075,8 @@ items:
       - https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/
     proposed_at: 2026-12-30
     expires: 2027-01-24
-    status: approved
+    status: published
+    post: _posts/agents/2026-12-30-meta-muse-korea.md
   - id: naver-bird
     category: agents
     title: "네이버 버드: 네이버 안에서 예약과 결제까지, 19세 이상 초대제"
