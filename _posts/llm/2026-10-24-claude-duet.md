@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] Claude Duet: 백그라운드에서 일하고 행동 전에 묻는 '능동형 에이전트' 앱"
+title: "[LLM 소식] Claude Duet: 백그라운드에서 일하고 행동 전에 묻는 '능동형 에이전트' 앱"
 description: "Anthropic이 연구 프리뷰로 공개한 Claude Duet의 아침 브리핑, 몇 시간 간격 백그라운드 확인, 행동 전 승인 규칙, 민감정보 분류기를 정리하고 Gemini Spark·Hark Pro와 비교해 사람 승인 루프 설계 관점에서 살펴봤습니다."
 date: 2026-10-24 00:43:00 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/10/24/claude-duet.html
 ---
 
-# [기술 소개] Claude Duet: 백그라운드에서 일하고 행동 전에 묻는 '능동형 에이전트' 앱
+# [LLM 소식] Claude Duet: 백그라운드에서 일하고 행동 전에 묻는 '능동형 에이전트' 앱
 
 - **발표:** Anthropic, 2026년 10월 21일
 - **원문:** [공식 발표](https://claude.com/blog/claude-duet) · [제품 페이지와 대기자 명단](https://claude.com/product/claude-duet)
@@ -170,4 +171,4 @@ rename_folder -> blocked
 - [Introducing Gemini Spark in Canada (Google, 2026-07-31)](https://blog.google/intl/en-ca/products/explore-get-answers/introducing-gemini-spark-your-247-personal-ai-agent-in-canada/)
 - [Hark 공식 사이트](https://www.hark.com/) · [Hark 요금제](https://www.hark.com/pricing)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})

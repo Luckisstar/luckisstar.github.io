@@ -8,13 +8,14 @@
 #
 # 필드:
 #   id:          영문 소문자 슬러그(글 파일 이름에도 사용). 대기열 안에서 유일해야 함
-#   category:    papers | tech | opensource
+#   category:    llm | papers | tech | opensource
 #   title:       가제(한국어)
 #   why:         지금 이 주제를 다룰 이유(1~2문장)
 #   angle:       글에서 강조할 관점이나 인사이트 방향(선택)
 #   sources:     1차 출처 URL 목록(논문, 저장소, 공식 발표 등)
 #   proposed_at: 제안일(YYYY-MM-DD)
 #   priority:    high | normal (선택, 기본 normal)
+#   expires:     이 날짜가 지나면 쓰지 않음(선택, LLM 소식용. 보통 발표일 + 14일)
 #   post:        게시된 글 경로(published일 때)
 
 items:
@@ -50,7 +51,7 @@ items:
     status: published
     post: _posts/tech/2026-10-24-agent-skills-aaif.md
   - id: claude-duet
-    category: tech
+    category: llm
     title: "Claude Duet: 백그라운드에서 일하고 행동 전에 묻는 '능동형 에이전트' 앱"
     why: "Anthropic이 2026-10-21 Claude Duet 연구 프리뷰를 공개했습니다(미국 Pro·Max 대기자 명단). 같은 시기 다른 회사들도 능동형 에이전트 제품을 내놓아, 챗봇에서 상시 동작 에이전트로 넘어가는 흐름을 보여 주는 사례입니다."
     angle: "연결된 앱 감시, 아침 브리핑, 행동 전 승인 같은 설계를 공식 발표 기준으로 정리하고, 백그라운드 확인이 사용량 한도를 쓰는 점과 프리뷰의 한계를 앞부분에 표시합니다. 개발자 관점에서는 '사람 승인 루프' 설계 사례로 읽습니다."
@@ -58,7 +59,7 @@ items:
       - https://claude.com/blog/claude-duet
     proposed_at: 2026-10-24
     status: published
-    post: _posts/tech/2026-10-24-claude-duet.md
+    post: _posts/llm/2026-10-24-claude-duet.md
   - id: orca
     category: opensource
     title: "Orca: 여러 코딩 에이전트를 워크트리별로 병렬 실행하고 관리하는 작업 공간"
@@ -232,13 +233,13 @@ items:
     status: published
     post: _posts/tech/2026-10-24-agents-md.md
   - id: claude-haiku-5-5
-    category: tech
+    category: llm
     title: "Claude Haiku 5.5: 서브에이전트용 소형 모델과 캐시 가격이 바꾸는 에이전트 비용"
     why: "기본 콘텐츠 확충(2026-10-24 일괄 작성)"
     sources: []
     proposed_at: 2026-10-24
     status: published
-    post: _posts/tech/2026-10-24-claude-haiku-5-5.md
+    post: _posts/llm/2026-10-24-claude-haiku-5-5.md
   - id: context-engineering
     category: tech
     title: "컨텍스트 엔지니어링: 프롬프트 엔지니어링 다음, 에이전트에게 무엇을 보여 줄 것인가"
@@ -248,13 +249,13 @@ items:
     status: published
     post: _posts/tech/2026-10-24-context-engineering.md
   - id: deepseek-v4-1-flash-1017
-    category: tech
+    category: llm
     title: "DeepSeek-V4.1-Flash-1017: 점수보다 '과제당 비용'을 내세운 마이너 업데이트"
     why: "기본 콘텐츠 확충(2026-10-24 일괄 작성)"
     sources: []
     proposed_at: 2026-10-24
     status: published
-    post: _posts/tech/2026-10-24-deepseek-v4-1-flash-1017.md
+    post: _posts/llm/2026-10-24-deepseek-v4-1-flash-1017.md
   - id: function-calling
     category: tech
     title: "함수 호출과 구조화된 출력: LLM이 JSON과 도구를 다루는 방식"
@@ -272,21 +273,21 @@ items:
     status: published
     post: _posts/tech/2026-10-24-github-package-firewall.md
   - id: google-gemini-4-argon
-    category: tech
+    category: llm
     title: "Gemini 4 Argon: 1M 토큰을 한 번에 출력하는 장기 실행형 프런티어 모델"
     why: "기본 콘텐츠 확충(2026-10-24 일괄 작성)"
     sources: []
     proposed_at: 2026-10-24
     status: published
-    post: _posts/tech/2026-10-24-google-gemini-4-argon.md
+    post: _posts/llm/2026-10-24-google-gemini-4-argon.md
   - id: ibm-granite-switch-4-1
-    category: tech
+    category: llm
     title: "IBM Granite Switch 4.1: 어댑터를 합쳐 한 엔드포인트에서 채팅·판단·음성인식까지"
     why: "기본 콘텐츠 확충(2026-10-24 일괄 작성)"
     sources: []
     proposed_at: 2026-10-24
     status: published
-    post: _posts/tech/2026-10-24-ibm-granite-switch-4-1.md
+    post: _posts/llm/2026-10-24-ibm-granite-switch-4-1.md
   - id: kv-cache-speculative-decoding
     category: tech
     title: "LLM 추론 최적화 해설: KV 캐시, PagedAttention, 추측 디코딩"
@@ -320,37 +321,37 @@ items:
     status: published
     post: _posts/tech/2026-10-24-mcp-architecture.md
   - id: meta-muse-spark-open
-    category: tech
+    category: llm
     title: "Meta Muse Spark Open: 816B MoE 오픈웨이트, 그러나 오픈소스 라이선스는 아니다"
     why: "기본 콘텐츠 확충(2026-10-24 일괄 작성)"
     sources: []
     proposed_at: 2026-10-24
     status: published
-    post: _posts/tech/2026-10-24-meta-muse-spark-open.md
+    post: _posts/llm/2026-10-24-meta-muse-spark-open.md
   - id: minimax-m3-1-flash
-    category: tech
+    category: llm
     title: "MiniMax-M3.1-Flash: 희소 어텐션, QAT, 드래프트 헤드를 체크포인트에 기본 탑재한 MoE"
     why: "기본 콘텐츠 확충(2026-10-24 일괄 작성)"
     sources: []
     proposed_at: 2026-10-24
     status: published
-    post: _posts/tech/2026-10-24-minimax-m3-1-flash.md
+    post: _posts/llm/2026-10-24-minimax-m3-1-flash.md
   - id: mistral-large-4
-    category: tech
+    category: llm
     title: "Mistral Large 4: API 프리뷰 먼저, 가중치는 레드팀 뒤에 푸는 1조 파라미터 MoE"
     why: "기본 콘텐츠 확충(2026-10-24 일괄 작성)"
     sources: []
     proposed_at: 2026-10-24
     status: published
-    post: _posts/tech/2026-10-24-mistral-large-4.md
+    post: _posts/llm/2026-10-24-mistral-large-4.md
   - id: mistral-voxtral-3
-    category: tech
+    category: llm
     title: "Mistral Voxtral 3: 듣기, 생각하기, 말하기, 도구 실행을 한 스트리밍 파이프라인으로"
     why: "기본 콘텐츠 확충(2026-10-24 일괄 작성)"
     sources: []
     proposed_at: 2026-10-24
     status: published
-    post: _posts/tech/2026-10-24-mistral-voxtral-3.md
+    post: _posts/llm/2026-10-24-mistral-voxtral-3.md
   - id: mixture-of-experts
     category: tech
     title: "MoE(전문가 혼합) 해설: 큰 모델을 작은 비용으로 돌리는 구조"
@@ -465,7 +466,7 @@ items:
     status: published
     post: _posts/papers/2026-11-20-memory-tax.md
   - id: gpt-6-1-terra
-    category: tech
+    category: llm
     title: "GPT-6.1 Terra: 컴퓨터 사용을 앞세운 OpenAI의 중간급 모델과 가격"
     why: "OpenAI가 2026-10-26 GPT-6.1 Terra를 공개했습니다. 공식 모델 문서 기준 API 이름 gpt-6.1-terra, 입력 100만 토큰당 1달러(캐시 0.05달러)·출력 5달러, 컨텍스트 105만 토큰, 최대 출력 12.8만 토큰이며 effort는 none부터 max까지 6단계입니다."
     angle: "가격·컨텍스트·도구 지원(Responses API 전용 도구 호출, computer use, skills, MCP)을 공식 문서 기준으로 정리하고, 같은 주에 나온 effort 경제학 논문과 엮어 '중간급 모델 + effort 조절'로 비용을 설계하는 법을 다룹니다. 공식 발표 페이지는 자동 요청에 403을 반환하므로 작성 시 본문 수치는 공식 문서와 발표문을 직접 열어 확인합니다."
@@ -475,9 +476,9 @@ items:
     proposed_at: 2026-11-02
     priority: high
     status: published
-    post: _posts/tech/2026-11-20-gpt-6-1-terra.md
+    post: _posts/llm/2026-11-20-gpt-6-1-terra.md
   - id: liquid-lfm3
-    category: tech
+    category: llm
     title: "LFM3: 2B 안팎 하나의 뼈대에서 갈라진 텍스트·비전·음성·옴니 온디바이스 모델"
     why: "Liquid AI가 2026-10-27 LFM3 제품군(LFM3-1.7B, VL-2B, Audio-2B, Omni-2B, d1-2B 등)을 공개했습니다. 텍스트 모델은 4비트에서 약 1GB에 들어가고, 모든 모델을 GPU 한 장으로 미세조정할 수 있다고 밝혔습니다."
     angle: "짧은 합성곱과 슬라이딩 윈도·전역 어텐션을 섞은 하이브리드 구조, 하나의 베이스에서 모달리티별 모델을 갈라내는 방식, 온디바이스 배포 경로(llama.cpp 등)를 정리합니다. 라이선스가 OSI 오픈소스가 아닌 'lfm1.0'(Hugging Face 메타데이터 기준)이라는 점을 앞부분에 표시하고, 블로그의 양자화 글과 연결합니다."
@@ -487,7 +488,7 @@ items:
       - https://huggingface.co/LiquidAI/LFM3-1.7B
     proposed_at: 2026-11-02
     status: published
-    post: _posts/tech/2026-11-20-liquid-lfm3.md
+    post: _posts/llm/2026-11-20-liquid-lfm3.md
   - id: deepinfer
     category: opensource
     title: "DeepInfer: DeepSeek가 공개한 자사 모델 전용 대규모 추론 프레임워크"
@@ -530,7 +531,7 @@ items:
     status: published
     post: _posts/papers/2026-12-08-hybrid-computer-use.md
   - id: kimi-k3-1-pro
-    category: tech
+    category: llm
     title: "Kimi K3.1 Pro: 2.8T MoE 오픈웨이트, 그러나 매출·사용자 조건이 붙은 수정 MIT 라이선스"
     why: "Moonshot AI가 2026-11-02 Hugging Face에 가중치를 올렸습니다(2026-11-09 기준 좋아요 약 1,700개, Hacker News 600점 이상). 모델 카드 기준 총 2.8T, 활성 104B 파라미터, 1M 토큰 컨텍스트입니다."
     angle: "라이선스가 MIT 형식이지만 연 매출 2,000만 달러 초과 MaaS 사업자의 별도 계약, 월 활성 1억 명 또는 월 매출 2,000만 달러 초과 시 표기 의무가 붙어 OSI 오픈소스가 아니라는 점을 앞부분에 표시합니다. 블로그의 Meta Muse Spark Open 글과 '오픈웨이트 라이선스' 관점에서 비교하고, KDA·Gated DSA 하이브리드 어텐션 구조와 vLLM·SGLang 배포 경로를 모델 카드 기준으로 정리합니다. 벤치마크는 제조사 자체 보고임을 밝힙니다."
@@ -540,9 +541,9 @@ items:
     proposed_at: 2026-11-09
     priority: high
     status: published
-    post: _posts/tech/2026-11-24-kimi-k3-1-pro.md
+    post: _posts/llm/2026-11-24-kimi-k3-1-pro.md
   - id: claude-message-threads
-    category: tech
+    category: llm
     title: "Claude API 메시지 스레드: 대화 기록을 매번 보내지 않는 Messages API 베타"
     why: "Anthropic이 2026-11-02 릴리스 노트로 Messages API의 메시지 스레드 베타를 발표했습니다. 지금까지 상태 없이(stateless) 매 요청마다 전체 대화를 보내야 했던 Messages API에서 서버가 대화를 잠시 보관하는 첫 공식 기능입니다."
     angle: "thread 파라미터와 베타 헤더, 5분 만료와 thread_not_found 시 SDK의 전체 재전송 같은 동작을 공식 문서 기준으로 정리합니다. 블로그의 프롬프트 캐싱, 컨텍스트 엔지니어링 글과 연결해 캐싱·컴팩션·컨텍스트 편집과 무엇이 다른지 짚고, ZDR·HIPAA 비대상이라는 제약을 도입 판단 요소로 앞부분에 표시합니다."
@@ -597,7 +598,7 @@ items:
     status: published
     post: _posts/papers/2026-12-28-infrathon.md
   - id: claude-fable-mythos-5-2
-    category: tech
+    category: llm
     title: "Claude Fable 5.2와 Mythos 5.2: 같은 모델을 안전장치 유무로 나눠 배포하는 방식"
     why: "Anthropic이 2026-11-09 발표(11-11 수정)했습니다. Fable 5.2는 모든 플랫폼에 공개(입력 100만 토큰당 8달러, 출력 40달러), Mythos 5.2는 검증 프로그램을 거친 조직에만 제공되며, 5.1 대비 출력이 최대 30% 빠르다고 밝혔습니다."
     angle: "같은 기반 모델을 분류기(사이버·생물 차단, 차단 시 다른 모델로 응답)로 나눠 배포하는 구조와 개발자에게 미치는 영향(차단 빈도 감소 수치, 30일 보관 정책, preserved thinking)을 공식 발표와 시스템 카드로 정리합니다. 벤치마크는 자체 보고 수치임을 표시하고, 블로그의 Claude Haiku 5.5 글과 비용 관점으로 연결합니다."
@@ -608,9 +609,9 @@ items:
     proposed_at: 2026-11-16
     priority: high
     status: published
-    post: _posts/tech/2026-12-03-claude-fable-mythos-5-2.md
+    post: _posts/llm/2026-12-03-claude-fable-mythos-5-2.md
   - id: gemini-4-hydrogen
-    category: tech
+    category: llm
     title: "Gemini 4 Hydrogen: 일상 코딩과 에이전트 작업용 '빠른 실행' 모델과 Argon·Carbon 역할 분담"
     why: "Google이 2026-11-12 공개했습니다. 입력 100만 토큰당 1.5달러, 출력 7.5달러(컨텍스트 전 구간 동일), 입력·출력 각각 최대 100만 토큰이며, 새 xhigh 사고 수준을 추가했습니다. GeekNews에서도 화제가 됐습니다."
     angle: "블로그의 Gemini 4 Argon 글의 후속으로, 장기 추론용 Carbon·Argon과 빠른 실행용 Hydrogen을 섞어 쓰는 오케스트레이션(Terminal-Bench에서 쿼터 24% 절감 주장)이 실무 비용 설계에 주는 의미를 짚습니다. 벤치마크는 Google 자체 발표 기준임을 표시하고, 모델 ID와 가격은 Gemini API 문서로 다시 확인합니다."
@@ -618,7 +619,8 @@ items:
       - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/
       - https://ai.google.dev/gemini-api/docs/models
     proposed_at: 2026-11-16
-    status: approved
+    status: rejected
+    note: "후속 모델 Gemini Helium이 2026-12-18 나와 gemini-helium 글에 합침"
   - id: aws-emulator
     category: opensource
     title: "AWS Emulator: AWS가 직접 내놓은 로컬 AWS API 에뮬레이터"
@@ -659,7 +661,7 @@ items:
     proposed_at: 2026-11-23
     status: approved
   - id: inkling-2-mini
-    category: tech
+    category: llm
     title: "Inkling 2 Mini: 노트북에서 돌리는 26B MoE 코딩 모델과 '루프 트랜스포머' 구조"
     why: "Thinking Machines Lab이 2026-11-20 공개한 오픈웨이트 모델로, 총 26.4B·토큰당 활성 3.4B, NVFP4 학습·배포로 약 20GB에 들어갑니다. Hugging Face 라이선스는 apache-2.0(2026-11-23 기준)이며 HN 1,400점 이상으로 화제가 됐습니다."
     angle: "중간 블록을 토큰마다 세 번 반복하는 루프 구조, 전문가 2/3 가지치기 후 증류 복구, NVFP4 배포가 로컬 실행 비용을 어떻게 바꾸는지. 회사가 직접 밝힌 약점(다회차 대화, 복잡한 제약, HLE)도 함께 다루고 MoE, 양자화 글과 연결합니다."
@@ -670,7 +672,7 @@ items:
     proposed_at: 2026-11-23
     priority: high
     status: published
-    post: _posts/tech/2026-12-10-inkling-2-mini.md
+    post: _posts/llm/2026-12-10-inkling-2-mini.md
   - id: loopmax
     category: papers
     title: "LoopMax: 루프 트랜스포머의 느린 디코딩을 평균 9.9배 빠르게 하는 추측 디코딩"
@@ -757,7 +759,7 @@ items:
     status: published
     post: _posts/tech/2026-12-17-pqc-transition-2026-12.md
   - id: qwen4-35b-a3b
-    category: tech
+    category: llm
     title: "Qwen4-35B-A3B: 활성 3B, 100만 토큰 컨텍스트의 Apache-2.0 오픈웨이트 MoE와 n-gram 임베딩"
     why: "Qwen이 2026-12-03 Hugging Face에 공개한 Qwen4 오픈 모델 시리즈의 첫 모델로, Apache-2.0 라이선스이며 공개 나흘 만에 다운로드 약 10만 회, 좋아요 약 5,800개(2026-12-07 기준)를 기록했고 Hacker News 첫 페이지(1,000점 이상)에 올랐습니다."
     angle: "선형 어텐션과 희소 어텐션의 하이브리드, 별도 20B n-gram 임베딩, MTP를 모델 카드 기준으로 설명하고, 로컬·자체 호스팅 관점에서 필요한 메모리와 지원 추론 엔진(Transformers, vLLM, SGLang 등)을 정리합니다. 블로그의 MoE 해설, LLM 양자화, Kimi K3.1 Pro(라이선스 조건 비교) 글과 연결하고, 벤치마크는 Qwen 자체 발표 수치임을 표시합니다."
@@ -820,7 +822,7 @@ items:
     proposed_at: 2026-12-14
     status: approved
   - id: gpt-6-3-astra
-    category: tech
+    category: llm
     title: "GPT-6.3 Astra: 가격은 그대로, 몇 시간에서 하루 넘게 한 요청을 붙잡는 'persistent mode'"
     why: "OpenAI가 2026-12-11 발표한 새 플래그십 모델로, API 가격은 GPT-6.2 Astra와 같은 입력 100만 토큰당 8달러, 출력 40달러이며 Codex와 Responses API에 한 요청을 몇 시간에서 하루 이상 처리하는 persistent mode를 도입했습니다. Hacker News 첫 페이지(1,700점 이상)에 올랐습니다."
     angle: "발표문의 벤치마크 표(점수와 과제당 비용을 함께 제시)를 읽는 법과 '중간 추론 강도에서 최고 점수, 최저 비용'이라는 주장을 OpenAI 자체 발표 수치로 표시해 정리합니다. persistent mode가 에이전트 비용 관리와 작업 설계에 주는 의미, 오디오·비디오 이해 추가를 다루고, GPT-6.1 Terra, Claude Fable 5.2, 추론 강도의 경제학, HarnessTax 글과 연결합니다."
@@ -829,7 +831,7 @@ items:
     proposed_at: 2026-12-14
     priority: high
     status: published
-    post: _posts/tech/2026-12-24-gpt-6-3-astra.md
+    post: _posts/llm/2026-12-24-gpt-6-3-astra.md
   - id: hashicorp-hcsec-2026-64
     category: tech
     title: "HashiCorp CI 침해와 HCP Terraform 서비스 중단(HCSEC-2026-64): 확인된 범위와 Terraform 사용자가 지금 점검할 것"
@@ -881,7 +883,7 @@ items:
     proposed_at: 2026-12-21
     status: approved
   - id: mistral-5-nano-flash
-    category: tech
+    category: llm
     title: "Mistral 5 Nano와 Flash: NVIDIA와 함께 만든 95B·422B MoE 오픈웨이트, 그러나 수정 MIT 라이선스"
     why: "Mistral이 2026-12-17 프리뷰로 공개했습니다. Nano는 95B(활성 7B)로 Hopper GPU 한 장에서 돌릴 수 있고, Flash는 422B(활성 24B)로 Artificial Analysis Intelligence Index 40.4를 주장하며, 가중치는 Hugging Face에 올라왔습니다."
     angle: "NVIDIA Nemotron 팀과의 공동 사전학습, 두 모델의 크기·가격(Flash 입력 $0.21/M, 출력 $0.60/M 등, 기준일 표기)을 정리하고, 'Mistral Ecosystem Open-Weight 5'가 매출 큰 기업과 호스팅 사업자에 조건을 거는 수정 MIT 라이선스라는 점을 앞부분에 표시합니다. Kimi K3.1 Pro, Meta Muse Spark Open, Mistral Large 4 글과 이어 '오픈웨이트지만 오픈소스는 아닌' 라이선스 흐름과 자체 호스팅 판단 기준을 짚습니다."
@@ -892,15 +894,16 @@ items:
     proposed_at: 2026-12-21
     priority: high
     status: published
-    post: _posts/tech/2026-12-25-mistral-5-nano-flash.md
+    post: _posts/llm/2026-12-25-mistral-5-nano-flash.md
   - id: openai-skydive
-    category: tech
+    category: llm
     title: "OpenAI Skydive: 말하면 바로 클릭하는 '실시간 컴퓨터 사용' 인터페이스"
     why: "OpenAI가 2026-12-14 ChatGPT macOS 데스크톱 앱(Pro, Business Premium)에 공개했고 2026-12-18 Windows로 확대했습니다. 기존 ChatGPT 컴퓨터 사용 기능보다 10배 넘게 빠르다고 밝혔으며, 공개 직후 오픈소스 대안 freefall이 2026-12-21 기준 GitHub 스타 약 3.6만 개를 받을 만큼 화제가 됐습니다."
     angle: "음성·텍스트 지시로 화면을 보고 클릭하는 동작 방식, 화면 위 주석 오버레이, 별도로 설계했다는 '더 빠른 안전 스택'과 공식 한계 항목, 지역별 제공 범위(EEA·영국·스위스 Pro 제외)를 정리합니다. 스크린샷 기반 컴퓨터 사용의 속도 문제를 다룬 Hybrid Computer Use 글, GPT-6.1 Terra 글과 연결하고, 사람이 지켜보며 개입하는 '협업형' 설계가 완전 자율 에이전트와 무엇이 다른지 짚습니다."
     sources:
       - https://openai.com/index/meet-skydive/
     proposed_at: 2026-12-21
+    expires: 2027-01-16
     status: approved
   - id: anthropic-rattle
     category: opensource
@@ -934,7 +937,7 @@ items:
     proposed_at: 2026-12-28
     status: approved
   - id: claude-opus-5-6-sonnet-5-6
-    category: tech
+    category: llm
     title: "Claude Opus 5.6와 Sonnet 5.6: 가격은 그대로, 생각은 항상 켜짐, 민감한 요청은 이전 모델로 우회"
     why: "Anthropic이 2026-12-21 Opus 5.6(입력 100만 토큰당 4달러, 출력 20달러)와 Sonnet 5.6(2달러, 10달러)을 공개했습니다. 공식 발표 기준 AutomationBench 1.5에서 Opus 5.5의 27.0% 대비 63.0%로 오르는 등 큰 폭의 향상을 보고했고, 사고(thinking)를 끄는 요청은 오류를 반환하는 등 API 사용자에게 바로 영향을 주는 변경이 함께 들어왔습니다."
     angle: "벤치마크 표를 그대로 옮기기보다 개발자가 바꿔야 할 점(thinking 상시 활성화, Sonnet 5.6이 Claude Code에서 도구를 더 많이 써 기본 노력 수준에서 비용이 약 10% 늘어나는 점, effort Low 활용)을 중심에 둡니다. 생물학·암호학 요청을 분류기로 이전 모델에 돌려보내는 안전 장치 구조와 오탐 가능성, 블로그의 Claude Haiku 5.5, Fable·Mythos 5.2, GPT-6.3 Astra 글과의 비교를 다룹니다. 수치는 모두 공식 발표의 최고 노력 수준 기준임을 밝힙니다."
@@ -943,7 +946,7 @@ items:
     proposed_at: 2026-12-28
     priority: high
     status: published
-    post: _posts/tech/2026-12-29-claude-opus-5-6-sonnet-5-6.md
+    post: _posts/llm/2026-12-29-claude-opus-5-6-sonnet-5-6.md
   - id: freefall
     category: opensource
     title: "Freefall: 말하면 클릭하는 음성·화면 에이전트, 어떤 모델과도 쓰는 OpenAI Skydive 오픈소스 대안"
@@ -953,4 +956,38 @@ items:
       - https://github.com/walidboulanouar/freefall
       - https://freefall.run
     proposed_at: 2026-12-28
+    status: approved
+  - id: gemini-helium
+    category: llm
+    title: "Gemini Helium: 단가는 Hydrogen 그대로, 출력 토큰은 40% 덜 쓴다는 새 모델"
+    why: "Google이 2026-12-18 공개했습니다. 공식 발표 기준 입력 100만 토큰당 1.5달러, 출력 7.5달러, 컨텍스트 100만 토큰이며 Gemini 앱 무료 사용자에게도 자동 모델 선택으로 제공됩니다. 대기 중이던 Gemini 4 Hydrogen 주제를 합쳐 다룹니다."
+    angle: "Hydrogen과 Helium을 나란히 비교하고, 누가 지금 옮길지와 Argon과의 역할 분담을 정리합니다. 토큰 40% 절감과 벤치마크는 Google 자체 발표임을 표시하고, 모델 ID와 가격은 Gemini API 문서로 다시 확인합니다."
+    sources:
+      - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+      - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/
+    proposed_at: 2026-12-30
+    priority: high
+    expires: 2027-01-16
+    status: approved
+  - id: gemini-agent
+    category: llm
+    title: "Gemini 에이전트: 한국도 무료로 시작, 전화 대행과 결제는 아직 제외"
+    why: "Google이 2026-12-14 Gemini 앱의 새 에이전트를 공개했습니다. 공식 발표 기준 미국, 캐나다, 호주, 한국의 대상 사용자에게 무료로 제공됩니다."
+    angle: "한국에서 되는 기능과 안 되는 기능(전화 대행, Google Pay 결제)을 먼저 나누고, 앱 연결 권한과 비밀번호 관리자 로그인의 위험을 짚습니다. Claude Duet 글과 비교합니다."
+    sources:
+      - https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/
+      - https://gemini.google/release-notes/
+    proposed_at: 2026-12-30
+    expires: 2027-01-16
+    status: approved
+  - id: chatgpt-voice-live-1-2
+    category: llm
+    title: "ChatGPT 음성 Live 1.2: 카메라·화면 공유는 유료 요금제, 휴대폰 앱에서만"
+    why: "OpenAI가 2026-12-18 ChatGPT 음성 모드에 Live 1.2 모델과 영상, 화면 공유를 추가했습니다. 릴리스 노트 기준 무료와 Go 요금제는 음성만, 카메라와 화면 공유는 유료 요금제의 iOS와 Android 앱에서 쓸 수 있습니다."
+    angle: "요금제와 기기별로 되는 것을 표로 정리하고, 개발자용 gpt-live-1.2 API와 앱 기능을 구분합니다. Mistral Voxtral 3 글과 연결합니다."
+    sources:
+      - https://openai.com/products/release-notes/
+      - https://developers.openai.com/api/docs/models/gpt-live-1.2
+    proposed_at: 2026-12-30
+    expires: 2027-01-16
     status: approved

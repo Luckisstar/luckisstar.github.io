@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 기술 소개
-description: "새로 나온 AI 모델과 기술 소식을 한국어로 정리한 글 모음입니다."
+description: "AI 개념 해설, 표준, 개발 플랫폼, 보안 이슈를 한국어로 정리한 글 모음입니다."
 permalink: /tech.html
 ---
 

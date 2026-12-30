@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] Mistral Voxtral 3: 듣기, 생각하기, 말하기, 도구 실행을 한 스트리밍 파이프라인으로"
+title: "[LLM 소식] Mistral Voxtral 3: 듣기, 생각하기, 말하기, 도구 실행을 한 스트리밍 파이프라인으로"
 description: "Mistral Voxtral 3의 전사 3종과 TTS, LiveKit 기반 음성 에이전트 SDK의 구조, 한국어 지원 범위, 가격, 프리뷰 상태와 가중치 미공개 여부, 벤치마크 측정 조건을 정리했습니다."
 date: 2026-10-24 00:56:00 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/10/24/mistral-voxtral-3.html
 ---
 
-# [기술 소개] Mistral Voxtral 3: 듣기, 생각하기, 말하기, 도구 실행을 한 스트리밍 파이프라인으로
+# [LLM 소식] Mistral Voxtral 3: 듣기, 생각하기, 말하기, 도구 실행을 한 스트리밍 파이프라인으로
 
 - **발표:** Mistral AI, 2026년 10월 22일 (발표문 메타데이터 `datePublished` 기준. 문서의 모델 카드에는 2026년 10월 20일로 표기)
 - **원문:** [공식 발표](https://mistral.ai/news/voxtral-3/) · [오디오 문서](https://docs.mistral.ai/studio/audio/overview) · [음성 에이전트 문서](https://docs.mistral.ai/studio/audio/voice-agents/overview) · [Python SDK 저장소 mistralai/client-python](https://github.com/mistralai/client-python)
@@ -227,4 +228,4 @@ asyncio.run(main())
 - [mistralai/client-python (음성 에이전트 SDK 포함)](https://github.com/mistralai/client-python)
 - [Hugging Face mistralai 조직 (이전 세대 Voxtral 가중치)](https://huggingface.co/mistralai)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})

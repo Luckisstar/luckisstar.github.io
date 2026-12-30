@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] Mistral Large 4: API 프리뷰 먼저, 가중치는 레드팀 뒤에 푸는 1조 파라미터 MoE"
+title: "[LLM 소식] Mistral Large 4: API 프리뷰 먼저, 가중치는 레드팀 뒤에 푸는 1조 파라미터 MoE"
 description: "Mistral Large 4의 사양(총 1.05T, 활성 52B, 1M 컨텍스트), 프리뷰 가격, 공개 전 레드팀이라는 단계적 오픈웨이트 전략, 미정인 라이선스, 자체 측정 벤치마크와 소버린 AI 포지셔닝을 정리했습니다."
 date: 2026-10-24 00:55:00 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/10/24/mistral-large-4.html
 ---
 
-# [기술 소개] Mistral Large 4: API 프리뷰 먼저, 가중치는 레드팀 뒤에 푸는 1조 파라미터 MoE
+# [LLM 소식] Mistral Large 4: API 프리뷰 먼저, 가중치는 레드팀 뒤에 푸는 1조 파라미터 MoE
 
 - **발표:** Mistral AI, 2026년 10월 6일
 - **원문:** [공식 발표](https://mistral.ai/news/mistral-large-4/) · [모델 카드(Mistral Docs)](https://docs.mistral.ai/models/mistral-large-4) · [API 가격표](https://docs.mistral.ai/inference/pricing) · [Hugging Face 공개 예정 페이지](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B)
@@ -186,4 +187,4 @@ Mistral 가격 페이지의 FAQ는 배치 처리가 50% 저렴하다고 안내�
 - [Regional inference (Mistral Docs)](https://docs.mistral.ai/inference/regional-inference)
 - [mistralai/Mistral-Large-4-1T-A52B (Hugging Face, 공개 예정 페이지)](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})

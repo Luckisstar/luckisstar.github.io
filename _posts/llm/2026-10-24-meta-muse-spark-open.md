@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] Meta Muse Spark Open: 816B MoE 오픈웨이트, 그러나 오픈소스 라이선스는 아니다"
+title: "[LLM 소식] Meta Muse Spark Open: 816B MoE 오픈웨이트, 그러나 오픈소스 라이선스는 아니다"
 description: "Meta가 공개한 816B/42B 활성 MoE 모델 Muse Spark Open의 구조, 1M 컨텍스트, 독립 배포를 전제한 안전 후학습과 벤치마크 측정 조건, 하드웨어 요구, Muse Model License 조항과 OSI 정의의 차이를 정리했습니다."
 date: 2026-10-24 00:48:00 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/10/24/meta-muse-spark-open.html
 ---
 
-# [기술 소개] Meta Muse Spark Open: 816B MoE 오픈웨이트, 그러나 오픈소스 라이선스는 아니다
+# [LLM 소식] Meta Muse Spark Open: 816B MoE 오픈웨이트, 그러나 오픈소스 라이선스는 아니다
 
 - **발표:** Meta (모델 카드 저자 표기: Meta Superintelligence Labs), 2026년 10월 15일
 - **원문:** [Meta AI Research 발표](https://research.meta.ai/blog/muse-spark-open) · [PyTorch 블로그](https://pytorch.org/blog/muse-spark-open/) · [Hugging Face 모델 카드](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) · [개발자 문서](https://dev.meta.ai/resources/blog/build-with-muse-spark-open) · [평가 방법론 PDF](https://research.meta.ai/static/muse-spark-open-evaluation-methodology)
@@ -203,4 +204,4 @@ Meta 발표문은 이 라이선스를 "제한된 상업 조건(limited commercia
 - [The Open Source Definition (OSI)](https://opensource.org/osd)
 - [The Open Source AI Definition 1.0 (OSI)](https://opensource.org/ai/open-source-ai-definition)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})

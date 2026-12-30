@@ -15,6 +15,7 @@ STRICT_SINCE = dt.date(2026, 10, 24)
 KST = dt.timezone(dt.timedelta(hours=9))
 
 CATEGORIES = {
+    "llm": ("LLM 소식", ["한눈에 보기", "이전과 달라진 점", "써 보는 법", "가격과 제한", "확인되지 않은 것", "인사이트", "참고 링크"]),
     "papers": ("논문 소개", ["한 줄 요약", "왜 이 연구가 필요한가", "제안 방법", "주요 결과", "한계", "인사이트", "참고 링크"]),
     "tech": ("기술 소개", ["한 줄 요약", "배경", "핵심 내용", "한계와 논란", "인사이트", "참고 링크"]),
     "opensource": ("오픈소스 소개", ["한 줄 요약", "어떤 문제를 푸나", "동작 원리", "설치와 시작", "실전 예제",
@@ -65,6 +66,9 @@ def check(path):
     cat_name, required = CATEGORIES[folder]
 
     fm, body = parse_front_matter(text)
+    # 기술 소개에서 옮겨 온 글은 옛 주소(/tech/...)와 옛 글 뼈대를 유지한다
+    if folder == "llm" and fm and fm.get("permalink", "").startswith("/tech/"):
+        required = CATEGORIES["tech"][1]
     if fm is None:
         return ["front matter(---) 없음"], warnings
     for key in ("layout", "title", "description", "date", "categories"):

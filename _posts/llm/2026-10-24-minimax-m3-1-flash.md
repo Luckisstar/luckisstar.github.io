@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] MiniMax-M3.1-Flash: 희소 어텐션, QAT, 드래프트 헤드를 체크포인트에 기본 탑재한 MoE"
+title: "[LLM 소식] MiniMax-M3.1-Flash: 희소 어텐션, QAT, 드래프트 헤드를 체크포인트에 기본 탑재한 MoE"
 description: "MiniMax-M3.1-Flash의 공식 발표와 모델 카드, config 파일을 근거로 MSA 희소 어텐션, 양자화 인지 학습, 내장 DSpark 드래프트 헤드 설계와 하드웨어별 서빙 조건, 벤치마크 하네스 차이, 커뮤니티 라이선스 조건을 정리했습니다."
 date: 2026-10-24 00:52:00 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/10/24/minimax-m3-1-flash.html
 ---
 
-# [기술 소개] MiniMax-M3.1-Flash: 희소 어텐션, QAT, 드래프트 헤드를 체크포인트에 기본 탑재한 MoE
+# [LLM 소식] MiniMax-M3.1-Flash: 희소 어텐션, QAT, 드래프트 헤드를 체크포인트에 기본 탑재한 MoE
 
 - **발표:** MiniMax, 2026년 10월 19일 (공식 블로그). Hugging Face 저장소는 2026-10-17 생성, 2026-10-23 마지막 수정
 - **원문:** [공식 발표 블로그](https://www.minimax.io/blog/minimax-m31f) · [모델 카드(Hugging Face)](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) · [MiniMax Sparse Attention 논문(arXiv:2606.13392)](https://arxiv.org/abs/2606.13392) · [가격 문서](https://platform.minimax.io/docs/pricing/overview) · [vLLM 레시피](https://recipes.vllm.ai/MiniMaxAI/MiniMax-M3.1-Flash)
@@ -191,4 +192,4 @@ Agents' Last Exam은 MiniMax가 "공식 리더보드 값만" 썼다고 밝혔고
 - [vLLM 레시피: MiniMaxAI/MiniMax-M3.1-Flash](https://recipes.vllm.ai/MiniMaxAI/MiniMax-M3.1-Flash)
 - [SGLang 쿡북: MiniMax-M3.1](https://docs.sglang.io/cookbook/autoregressive/MiniMax/MiniMax-M3.1)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})

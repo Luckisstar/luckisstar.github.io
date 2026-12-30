@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] Mistral 5 Nano·Flash: GPU 한 장짜리 95B와 422B MoE, 대기업은 내부 사용도 계약이 필요한 오픈웨이트"
+title: "[LLM 소식] Mistral 5 Nano·Flash: GPU 한 장짜리 95B와 422B MoE, 대기업은 내부 사용도 계약이 필요한 오픈웨이트"
 description: "NVIDIA와 공동 사전학습한 Mistral 5 Nano(95B)와 Flash(422B)의 하이브리드 구조, 가격, vLLM 배포 요건, 제3자 벤치마크를 정리하고, Large 4 때보다 좁아진 수정 MIT 라이선스 조항을 원문으로 비교했습니다."
 date: 2026-12-25 07:05:38 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/12/25/mistral-5-nano-flash.html
 ---
 
-# [기술 소개] Mistral 5 Nano·Flash: GPU 한 장짜리 95B와 422B MoE, 대기업은 내부 사용도 계약이 필요한 오픈웨이트
+# [LLM 소식] Mistral 5 Nano·Flash: GPU 한 장짜리 95B와 422B MoE, 대기업은 내부 사용도 계약이 필요한 오픈웨이트
 
 - **발표:** Mistral AI, 2026년 12월 17일 (프리뷰)
 - **원문:** [공식 발표](https://mistral.ai/news/mistral-5/) · [Flash 모델 카드](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) · [Nano 모델 카드](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) · [라이선스 원문](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md) · [vLLM 포크](https://github.com/mistral/Mistral5-NemoChonk-Preview)
@@ -206,4 +207,4 @@ MaaS의 정의는 두 라이선스가 같습니다. 제3자가 입력, 파라미
 - Mistral Docs: [Flash](https://docs.mistral.ai/models/mistral-5-flash) · [Nano](https://docs.mistral.ai/models/mistral-5-nano) · [가격](https://docs.mistral.ai/inference/pricing) · [모델 수명 주기](https://docs.mistral.ai/inference/model-lifecycle)
 - Artificial Analysis: [Mistral 5 분석 글 (2026-12-17)](https://artificialanalysis.ai/articles/mistral-5-flash-and-nano) · [Flash 모델 페이지](https://artificialanalysis.ai/models/mistral-5-0-flash) · [Nano 모델 페이지](https://artificialanalysis.ai/models/mistral-5-0-nano)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})

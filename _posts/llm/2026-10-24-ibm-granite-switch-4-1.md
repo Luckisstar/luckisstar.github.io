@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] IBM Granite Switch 4.1: 어댑터를 합쳐 한 엔드포인트에서 채팅·판단·음성인식까지"
+title: "[LLM 소식] IBM Granite Switch 4.1: 어댑터를 합쳐 한 엔드포인트에서 채팅·판단·음성인식까지"
 description: "IBM Granite Switch 4.1이 기본 모델, aLoRA 어댑터 2개, 음성인식 인코더를 한 체크포인트로 합치는 방식과 KV 캐시 재사용 원리, aLoRA 원 논문의 수치, vLLM 호출 예제, 한계를 정리했습니다."
 date: 2026-10-24 00:59:30 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/10/24/ibm-granite-switch-4-1.html
 ---
 
-# [기술 소개] IBM Granite Switch 4.1: 어댑터를 합쳐 한 엔드포인트에서 채팅·판단·음성인식까지
+# [LLM 소식] IBM Granite Switch 4.1: 어댑터를 합쳐 한 엔드포인트에서 채팅·판단·음성인식까지
 
 - **발표:** IBM Granite 팀(Kate Soule, Subhajit Chaudhury, Hendrik Strobelt, Luis A Lastras), 2026년 10월 15일 Hugging Face 커뮤니티 글. 모델 카드상 출시일은 2026년 10월 14일
 - **원문:** [발표 글](https://huggingface.co/blog/ibm-granite/granite-switch-4-1) · [모델 카드 granite-switch-4.1-30b](https://huggingface.co/ibm-granite/granite-switch-4.1-30b) · [GitHub generative-computing/granite-switch](https://github.com/generative-computing/granite-switch) · [aLoRA 원 논문 arXiv:2504.12397](https://arxiv.org/abs/2504.12397)
@@ -191,4 +192,4 @@ resp = client.chat.completions.create(
 - [Guardian Core 어댑터 README (granitelib-guardian-r1.0)](https://huggingface.co/ibm-granite/granitelib-guardian-r1.0/blob/main/guardian-core/README.md)
 - [Granite Libraries and Project Switch (IBM Research, 2026-06-04)](https://research.ibm.com/blog/granite-libraries-project-switch)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})

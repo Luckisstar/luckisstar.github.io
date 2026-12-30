@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "[기술 소개] Claude Opus 5.6와 Sonnet 5.6: 가격은 그대로, 옮길 때 고칠 코드와 이전 모델로 넘어가는 요청"
+title: "[LLM 소식] Claude Opus 5.6와 Sonnet 5.6: 가격은 그대로, 옮길 때 고칠 코드와 이전 모델로 넘어가는 요청"
 description: "Claude Opus 5.6와 Sonnet 5.6으로 옮길 때 400 오류를 내는 변경, effort별 과제당 비용, 생물학·암호학·LLM 사전학습 요청을 이전 모델로 넘기는 분류기 구조를 정리하고, 시스템 카드에서 이전 모델보다 점수가 떨어진 평가도 함께 짚었습니다."
 date: 2026-12-29 07:06:46 +0900
-categories: [tech]
+categories: [llm]
+permalink: /tech/2026/12/29/claude-opus-5-6-sonnet-5-6.html
 ---
 
-# [기술 소개] Claude Opus 5.6와 Sonnet 5.6: 가격은 그대로, 옮길 때 고칠 코드와 이전 모델로 넘어가는 요청
+# [LLM 소식] Claude Opus 5.6와 Sonnet 5.6: 가격은 그대로, 옮길 때 고칠 코드와 이전 모델로 넘어가는 요청
 
 - **발표:** Anthropic, 2026년 12월 21일
 - **원문:** [공식 발표](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) · [시스템 카드(PDF)](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) · [What's new(Opus 5.6)](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) · [What's new(Sonnet 5.6)](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6)
@@ -242,4 +243,4 @@ def ask_json(messages: list, schema: dict, max_retries: int = 2):
 - [API 데이터 보관 문서](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)
 - [Claude 가격 문서](https://platform.claude.com/docs/en/about-claude/pricing)
 
-[← 기술 소개 목록]({{ "/tech.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
+[← LLM 소식 목록]({{ "/llm.html" | relative_url }}) · [Home]({{ "/" | relative_url }})
