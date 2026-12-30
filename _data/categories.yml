@@ -2,6 +2,9 @@
 - slug: llm
   name: LLM 소식
   icon: 🤖
+- slug: agents
+  name: AI 에이전트 소식
+  icon: 🙋
 - slug: papers
   name: 논문 소개
   icon: 📄
