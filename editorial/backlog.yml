@@ -660,7 +660,8 @@ items:
     sources:
       - https://arxiv.org/abs/2611.23068
     proposed_at: 2026-11-23
-    status: approved
+    status: published
+    post: _posts/papers/2027-01-01-resolution-hypothesis.md
   - id: inkling-2-mini
     category: llm
     title: "Inkling 2 Mini: 노트북에서 돌리는 26B MoE 코딩 모델과 '루프 트랜스포머' 구조"
