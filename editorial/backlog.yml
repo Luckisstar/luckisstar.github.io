@@ -710,7 +710,8 @@ items:
       - https://docs.runkiri.com
       - https://runkiri.com/releases/
     proposed_at: 2026-11-23
-    status: approved
+    status: published
+    post: _posts/opensource/2027-01-02-kiri.md
   - id: rust-anything
     category: opensource
     title: "rust-anything: 원본 동작을 녹화해 두고 코딩 에이전트의 Rust 재작성을 조각마다 검증하는 도구"
